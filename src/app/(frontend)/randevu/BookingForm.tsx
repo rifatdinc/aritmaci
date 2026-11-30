@@ -1,6 +1,9 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { NativeSelect } from '@/components/ui/native-select'
+import { Textarea } from '@/components/ui/textarea'
 import {
   bookingServices,
   bookingSlot,
@@ -8,23 +11,12 @@ import {
   type BookingAvailability,
   type BookingService,
 } from '@/lib/booking'
-import {
-  ArrowRight,
-  CalendarDays,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  Clipboard,
-  Droplets,
-  Filter,
-  Wrench,
-} from 'lucide-react'
+import { CalendarDays, Check, ChevronLeft, ChevronRight, Clipboard } from 'lucide-react'
 import Link from 'next/link'
 import { useActionState, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createBooking, type BookingState } from './actions'
 import { BookingSummary } from './BookingSummary'
 
-const serviceIcons = { kesif: Droplets, bakim: Filter, servis: Wrench }
 const dayPageSize = 5
 const subscribeToHydration = () => () => {}
 const datePart = (date: string) => new Date(`${date}T00:00:00Z`)
@@ -111,7 +103,7 @@ export function BookingForm({
   if (state.receipt) {
     const { receipt } = state
     return (
-      <section className="booking-panel booking-result">
+      <section className="booking-panel booking-result rounded-xl border bg-card text-card-foreground shadow-xs">
         <span className="booking-result-icon">
           <Check aria-hidden="true" size={24} />
         </span>
@@ -135,10 +127,8 @@ export function BookingForm({
         <p role="status" className="booking-copy-status">
           {copied}
         </p>
-        <Button variant="consultation" asChild>
-          <Link href="/randevu/sorgula">
-            Randevu durumunu sorgula <ArrowRight aria-hidden="true" />
-          </Link>
+        <Button asChild>
+          <Link href="/randevu/sorgula">Randevu durumunu sorgula</Link>
         </Button>
       </section>
     )
@@ -146,13 +136,13 @@ export function BookingForm({
 
   if (!currentDay) {
     return (
-      <section className="booking-panel booking-result">
+      <section className="booking-panel booking-result rounded-xl border bg-card text-card-foreground shadow-xs">
         <span className="booking-result-icon">
           <CalendarDays aria-hidden="true" size={24} />
         </span>
         <h2>{enabled ? 'Şu anda müsait saat yok' : 'Online randevu geçici olarak kapalı'}</h2>
         <p>Uygun bir ziyaret saati için bizi arayabilirsiniz.</p>
-        <Button variant="consultation" asChild>
+        <Button asChild>
           <a href={phoneHref}>{phoneDisplay}</a>
         </Button>
       </section>
@@ -167,14 +157,14 @@ export function BookingForm({
   return (
     <form
       action={action}
-      className="booking-panel"
+      className="booking-panel rounded-xl border bg-card text-card-foreground shadow-xs"
       aria-labelledby="booking-form-title"
       aria-busy={pending}
     >
       <input type="hidden" name="native" value={hydrated ? '0' : '1'} />
       <div className="booking-panel-heading">
         <h2 id="booking-form-title">Randevu talebi oluştur</h2>
-        <p>Hizmeti ve uygun saati seçin, sizi arayalım.</p>
+        <p>Ekibimiz ziyaret saatini telefonla doğrulayacak.</p>
       </div>
       {state.error && (
         <p id="booking-error" className="booking-error" tabIndex={-1} ref={errorSummary}>
@@ -184,27 +174,23 @@ export function BookingForm({
       <fieldset className="booking-group" disabled={pending}>
         <legend>Hizmet seçin</legend>
         <div className="booking-services">
-          {bookingServices.map(({ value, label, detail }) => {
-            const Icon = serviceIcons[value]
-            return (
-              <label className="booking-choice booking-service" key={value}>
-                <input
-                  type="radio"
-                  name="service"
-                  value={value}
-                  required
-                  checked={value === service}
-                  onChange={() => setService(value)}
-                  {...invalidProps('service')}
-                />
-                <span className="booking-service-copy">
-                  <Icon size={21} aria-hidden="true" />
-                  <strong>{label}</strong>
-                  <small>{detail}</small>
-                </span>
-              </label>
-            )
-          })}
+          {bookingServices.map(({ value, label, detail }) => (
+            <label className="booking-choice booking-service" key={value}>
+              <input
+                type="radio"
+                name="service"
+                value={value}
+                required
+                checked={value === service}
+                onChange={() => setService(value)}
+                {...invalidProps('service')}
+              />
+              <span className="booking-service-copy">
+                <strong>{label}</strong>
+                <small>{detail}</small>
+              </span>
+            </label>
+          ))}
         </div>
       </fieldset>
 
@@ -214,7 +200,13 @@ export function BookingForm({
           <style>{'.booking-enhanced-calendar { display: none }'}</style>
           <label className="booking-field">
             Müsait gün ve saat <span aria-hidden="true">*</span>
-            <select name="slot" defaultValue={currentSlot} required {...invalidProps('slot')}>
+            <NativeSelect
+              className="w-full"
+              name="slot"
+              defaultValue={currentSlot}
+              required
+              {...invalidProps('slot')}
+            >
               <option value="">Seçin</option>
               {days.map(({ date, hours }) => (
                 <optgroup key={date} label={formatBookingDate(date)}>
@@ -225,7 +217,7 @@ export function BookingForm({
                   ))}
                 </optgroup>
               ))}
-            </select>
+            </NativeSelect>
           </label>
         </noscript>
         <div className="booking-enhanced-calendar">
@@ -236,7 +228,9 @@ export function BookingForm({
                 ` – ${shortDate.format(datePart(visibleDays[visibleDays.length - 1].date))}`}
             </span>
             <div>
-              <button
+              <Button
+                size="icon"
+                variant="outline"
                 className="booking-page-button"
                 type="button"
                 aria-label="Önceki günler"
@@ -244,8 +238,10 @@ export function BookingForm({
                 onClick={() => page > 0 && changePage(page - 1)}
               >
                 <ChevronLeft size={19} aria-hidden="true" />
-              </button>
-              <button
+              </Button>
+              <Button
+                size="icon"
+                variant="outline"
                 className="booking-page-button"
                 type="button"
                 aria-label="Sonraki günler"
@@ -253,13 +249,15 @@ export function BookingForm({
                 onClick={() => (page + 1) * dayPageSize < days.length && changePage(page + 1)}
               >
                 <ChevronRight size={19} aria-hidden="true" />
-              </button>
+              </Button>
             </div>
           </div>
           <div className="booking-days">
             {visibleDays.map(({ date }) => (
-              <button
+              <Button
                 key={date}
+                variant={date === currentDay.date ? 'default' : 'outline'}
+                className="booking-day"
                 type="button"
                 aria-label={formatBookingDate(date)}
                 aria-pressed={date === currentDay.date}
@@ -272,7 +270,7 @@ export function BookingForm({
                 <span>{dayName.format(datePart(date))}</span>
                 <strong>{Number(date.slice(-2))}</strong>
                 <span>{monthName.format(datePart(date))}</span>
-              </button>
+              </Button>
             ))}
           </div>
           <fieldset className="booking-hours">
@@ -307,7 +305,8 @@ export function BookingForm({
             <span>
               Ad soyad <span aria-hidden="true">*</span>
             </span>
-            <input
+            <Input
+              className="h-11 text-base md:text-sm"
               name="fullName"
               autoComplete="name"
               required
@@ -322,7 +321,8 @@ export function BookingForm({
             <span>
               Telefon <span aria-hidden="true">*</span>
             </span>
-            <input
+            <Input
+              className="h-11 text-base md:text-sm"
               name="phone"
               type="tel"
               autoComplete="tel"
@@ -338,7 +338,8 @@ export function BookingForm({
             <span>
               İl / ilçe <span aria-hidden="true">*</span>
             </span>
-            <input
+            <Input
+              className="h-11 text-base md:text-sm"
               name="district"
               autoComplete="address-level2"
               required
@@ -354,7 +355,8 @@ export function BookingForm({
             <span>
               Not <small>(isteğe bağlı)</small>
             </span>
-            <textarea
+            <Textarea
+              className="resize-y text-base md:text-sm"
               name="note"
               rows={2}
               maxLength={500}
@@ -374,8 +376,8 @@ export function BookingForm({
         <p className="booking-help">
           İletişim bilgilerinizi ziyaret talebinizi yönetmek için kullanırız.
         </p>
-        <Button variant="consultation" size="lg" type="submit" disabled={pending}>
-          {pending ? 'Gönderiliyor…' : 'Randevu talebi gönder'} <ArrowRight aria-hidden="true" />
+        <Button size="lg" type="submit" disabled={pending}>
+          {pending ? 'Gönderiliyor…' : 'Randevu talebi gönder'}
         </Button>
       </div>
     </form>

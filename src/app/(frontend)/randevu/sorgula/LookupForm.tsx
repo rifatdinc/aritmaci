@@ -1,6 +1,7 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { Search } from 'lucide-react'
 import { useActionState, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { lookupBooking, type LookupState } from '../actions'
@@ -34,7 +35,7 @@ export function LookupForm({ initialState }: { initialState?: LookupState }) {
   return (
     <form
       action={action}
-      className="booking-panel booking-lookup-panel"
+      className="booking-panel rounded-xl border bg-card text-card-foreground shadow-xs"
       aria-labelledby="booking-lookup-title"
       aria-busy={pending}
     >
@@ -49,9 +50,9 @@ export function LookupForm({ initialState }: { initialState?: LookupState }) {
         <legend className="sr-only">Takip kodu ve telefon</legend>
         <label className="booking-field">
           Takip kodu
-          <input
+          <Input
             name="reference"
-            className="booking-code-input"
+            className="h-11 uppercase text-base md:text-sm"
             required
             maxLength={32}
             placeholder="AR-XXXX-XXXX-XXXX-XXXX"
@@ -65,8 +66,9 @@ export function LookupForm({ initialState }: { initialState?: LookupState }) {
         </label>
         <label className="booking-field">
           Telefon
-          <input
+          <Input
             name="phone"
+            className="h-11 text-base md:text-sm"
             type="tel"
             autoComplete="tel"
             required
@@ -78,7 +80,7 @@ export function LookupForm({ initialState }: { initialState?: LookupState }) {
             onChange={(event) => setPhone(event.target.value)}
           />
         </label>
-        <Button variant="consultation" type="submit" disabled={pending}>
+        <Button type="submit" disabled={pending}>
           <Search size={17} aria-hidden="true" /> {pending ? 'İşleniyor…' : 'Randevuyu sorgula'}
         </Button>
       </fieldset>

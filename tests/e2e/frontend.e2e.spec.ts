@@ -18,23 +18,21 @@ test('opens the Aritman homepage and reaches the product catalog', async ({ page
   await expect(page.getByRole('heading', { level: 1, name: 'Su arıtma cihazları' })).toBeVisible()
 })
 
-test('floats the navigation after scrolling and keeps section links below it', async ({ page }) => {
+test('keeps the sticky navigation above the linked section', async ({ page }) => {
   await page.goto('')
   const header = page.locator('.site-header')
-  const bar = header.locator('.header-inner')
+  const initial = (await header.boundingBox())!
 
-  await expect(header).toHaveAttribute('data-scrolled', 'false')
   await header.getByRole('link', { name: 'Cihaz seçimi' }).click()
   await expect(page).toHaveURL(/#cihaz-secimi$/)
-  await expect(header).toHaveAttribute('data-scrolled', 'true')
-  await expect.poll(async () => (await bar.boundingBox())?.y).toBeGreaterThan(8)
 
   const heading = page.getByRole('heading', { name: 'Cihaz seçim rehberi' })
-  const headerBox = (await bar.boundingBox())!
-  expect((await heading.boundingBox())!.y).toBeGreaterThan(headerBox.y + headerBox.height)
-
-  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
-  await expect(header).toHaveAttribute('data-scrolled', 'false')
+  await expect
+    .poll(async () => (await heading.boundingBox())?.y ?? 0)
+    .toBeGreaterThan(initial.height)
+  const scrolled = (await header.boundingBox())!
+  expect(scrolled.y).toBeCloseTo(initial.y)
+  expect(scrolled.width).toBeCloseTo(initial.width)
 })
 
 test('fits all five filtration stages above the panel on a tablet', async ({ page }) => {

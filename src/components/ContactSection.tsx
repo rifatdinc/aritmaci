@@ -28,7 +28,7 @@ export function ContactSection({
         <div className="contact-copy">
           <Heading>Ücretsiz keşif planlayalım</Heading>
           <p>Ev veya iş yerinizde suyu ölçelim, ihtiyacınıza uygun sistemi birlikte seçelim.</p>
-          <Button variant="consultation" className="contact-booking" asChild>
+          <Button className="contact-booking" asChild>
             <Link href="/randevu">
               Müsait randevuları gör <HugeiconsIcon icon={ArrowUpRight01Icon} aria-hidden="true" />
             </Link>

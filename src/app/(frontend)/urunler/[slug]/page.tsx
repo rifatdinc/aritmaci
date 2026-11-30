@@ -82,13 +82,13 @@ export default async function ProductDetailPage({ params }: Props) {
             )}
             {product.priceNote && <p className="price-note">{product.priceNote}</p>}
             <div className="action-row">
-              <Button variant="whatsapp" asChild>
+              <Button variant="outline" asChild>
                 <a href={waHref} target="_blank" rel="noopener noreferrer">
                   <HugeiconsIcon icon={WhatsappIcon} size={19} aria-hidden="true" />{' '}
                   WhatsApp&apos;tan fiyat al
                 </a>
               </Button>
-              <Button variant="consultation" asChild>
+              <Button asChild>
                 <Link href={product.category === 'filtre' ? '/randevu?hizmet=bakim' : '/randevu'}>
                   {product.category === 'filtre'
                     ? 'Bakım randevusu al'

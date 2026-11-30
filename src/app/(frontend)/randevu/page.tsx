@@ -1,9 +1,8 @@
 import { bookingHorizon, isBookingService } from '@/lib/booking'
 import { getBookingAvailability, getBookingPayload } from '@/lib/booking-server'
 import { getSiteSettings } from '@/lib/cms'
-import { ArrowUpRight, CalendarSearch, MapPin, Phone } from 'lucide-react'
+import { ChevronRight, CalendarSearch, MapPin, Phone } from 'lucide-react'
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
 import { randomUUID } from 'node:crypto'
 import { BookingForm } from './BookingForm'
@@ -43,15 +42,6 @@ export default async function BookingPage({
           <p className="booking-area">
             <MapPin size={17} aria-hidden="true" /> {settings.serviceArea}
           </p>
-          <div className="booking-photo">
-            <Image
-              src="/images/hero-navy-faucet.jpg"
-              alt=""
-              fill
-              sizes="(max-width: 768px) 1px, (min-width: 900px) 390px, 36vw"
-              loading="eager"
-            />
-          </div>
           <div className="booking-intro-info">
             <Link href="/randevu/sorgula" className="booking-aside-link">
               <CalendarSearch size={21} aria-hidden="true" />
@@ -59,7 +49,7 @@ export default async function BookingPage({
                 <strong>Randevumu sorgula</strong>
                 <small>Takip kodunuzla durumu görüntüleyin.</small>
               </span>
-              <ArrowUpRight size={17} aria-hidden="true" />
+              <ChevronRight size={16} aria-hidden="true" />
             </Link>
             <a href={phoneHref} className="booking-aside-link">
               <Phone size={19} aria-hidden="true" />

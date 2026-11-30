@@ -180,7 +180,7 @@ export function QuoteForm({
             />
           </Field>
           <div className="action-row form-wide">
-            <Button type="submit" variant="consultation" size="lg" disabled={submitting}>
+            <Button type="submit" size="lg" disabled={submitting}>
               {submitting ? 'Gönderiliyor…' : 'Talep gönder'}
               {submitting ? (
                 <ThinkingOrb state="working" size={20} theme="dark" aria-hidden="true" />
@@ -188,7 +188,7 @@ export function QuoteForm({
                 <HugeiconsIcon icon={ArrowRight01Icon} size={17} aria-hidden="true" />
               )}
             </Button>
-            <Button variant="whatsapp" size="lg" asChild>
+            <Button variant="outline" size="lg" asChild>
               <a href={directWaUrl} target="_blank" rel="noopener noreferrer">
                 <HugeiconsIcon icon={WhatsappIcon} size={18} aria-hidden="true" /> WhatsApp&apos;tan
                 yaz

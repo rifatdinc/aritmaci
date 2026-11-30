@@ -8,7 +8,6 @@ import { InstallationGallery, ProductComparison, UsageScenarios } from '@/compon
 import { HomeVideoSection } from '@/components/HomeVideoSection'
 import { ProductCatalog } from '@/components/ProductCatalog'
 import { ReferenceGrid } from '@/components/ReferenceGrid'
-import { WaterOrbMotion } from '@/components/WaterOrb'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import {
@@ -54,7 +53,6 @@ export default async function HomePage() {
   ])
   const homeProducts = products.slice(0, 4)
   const aboutHeading = settings.aboutHeading || 'Arıtman hakkında'
-  const aboutTitle = aboutHeading.match(/^([^:]+):\s+(.+)$/)
   const directory = references.filter(
     (ref) => !ref.image || typeof ref.image !== 'object' || !ref.image.url,
   )
@@ -77,7 +75,7 @@ export default async function HomePage() {
   }
 
   return (
-    <WaterOrbMotion>
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
@@ -87,10 +85,6 @@ export default async function HomePage() {
         heroImageUrl={getMediaUrl(settings.heroImage, '/images/hero-kitchen.jpg')}
       />
 
-      <UsageScenarios products={products} />
-      <InstallationGallery references={references} />
-      {video && <HomeVideoSection video={video} />}
-
       <section id="urunler" className="page-section" aria-labelledby="products-heading">
         <div className="shell">
           <div className="section-heading">
@@ -98,7 +92,7 @@ export default async function HomePage() {
               <h2 id="products-heading">Su arıtma sistemleri</h2>
               <p>İçme suyu, kireç önleme ve filtre bakımı için çözümler.</p>
             </div>
-            <Button variant="explore" asChild>
+            <Button variant="outline" asChild>
               <Link href="/urunler">
                 Tüm ürünler <HugeiconsIcon icon={ArrowUpRight01Icon} size={18} aria-hidden="true" />
               </Link>
@@ -113,13 +107,12 @@ export default async function HomePage() {
       </section>
 
       <ProductComparison products={homeProducts} />
+      <UsageScenarios products={products} />
 
       <section id="nasil-calisir" className="page-section" aria-labelledby="process-heading">
         <div className="shell process-layout">
           <div className="process-copy">
-            <h2 id="process-heading" className="editorial-title">
-              Keşiften <em>montaja</em>
-            </h2>
+            <h2 id="process-heading">Keşiften montaja</h2>
             <p className="editorial-lead">
               İlk ölçümden filtre değişimine kadar süreç nasıl ilerliyor?
             </p>
@@ -167,6 +160,8 @@ export default async function HomePage() {
         </section>
       )}
 
+      {video && <HomeVideoSection video={video} />}
+
       <div className="filtration-section">
         <div className="shell">
           <FiltrationFlow />
@@ -195,7 +190,7 @@ export default async function HomePage() {
               Cihazınızın bakım aralığını takip edin. Son filtre değişimi tarihinizle bir sonraki
               bakımı planlayabilirsiniz.
             </p>
-            <Button variant="service" asChild>
+            <Button asChild>
               <Link href="/randevu?hizmet=bakim">
                 Servis saatlerini gör{' '}
                 <HugeiconsIcon icon={ArrowUpRight01Icon} size={17} aria-hidden="true" />
@@ -214,7 +209,7 @@ export default async function HomePage() {
                 <h2>Kurumlar ve işletmeler</h2>
                 <p>Kocaeli ve İstanbul’da çalıştığımız kurumlar ve işletmeler.</p>
               </div>
-              <Button variant="explore" asChild>
+              <Button variant="outline" asChild>
                 <Link href="/referanslar">
                   Tüm referanslar{' '}
                   <HugeiconsIcon icon={ArrowUpRight01Icon} size={18} aria-hidden="true" />
@@ -225,6 +220,8 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      <InstallationGallery references={references} />
 
       {testimonials.length > 0 && (
         <section className="reviews-section page-section">
@@ -278,15 +275,7 @@ export default async function HomePage() {
         aria-labelledby="about-heading"
       >
         <div className="shell about-layout">
-          <h2 id="about-heading" className="editorial-title">
-            {aboutTitle ? (
-              <>
-                {aboutTitle[1]} <em>{aboutTitle[2]}</em>
-              </>
-            ) : (
-              aboutHeading
-            )}
-          </h2>
+          <h2 id="about-heading">{aboutHeading}</h2>
           <div className="about-copy">
             <p className="editorial-lead">{settings.aboutBody}</p>
             {settings.founderName && (
@@ -316,9 +305,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      <div className="home-contact">
-        <ContactSection settings={settings} />
-      </div>
-    </WaterOrbMotion>
+      <ContactSection settings={settings} />
+    </>
   )
 }

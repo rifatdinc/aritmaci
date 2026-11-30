@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { FieldLegend, FieldSet } from '@/components/ui/field'
 import { FluidChoiceGroup } from '@/components/FluidChoiceGroup'
-import { WaterOrb } from '@/components/WaterOrb'
 import { spring } from '@/lib/springs'
 import { buildWhatsappUrl, type ProductDoc } from '@/lib/types'
 import {
@@ -97,9 +96,7 @@ export function DeviceSelectorBar({
       </div>
       <div className="tool-output">
         <div aria-live="polite" aria-atomic="true">
-          <span className="result-label">
-            <WaterOrb state="connecting" /> Önerilen sistem
-          </span>
+          <span className="result-label">Önerilen sistem</span>
           <motion.div
             key={product?.slug ?? 'empty'}
             initial={{ opacity: 0.45 }}
@@ -116,7 +113,7 @@ export function DeviceSelectorBar({
         </div>
         <div className="action-row">
           {product && (
-            <Button variant="explore" asChild>
+            <Button variant="outline" asChild>
               <Link href={`/urunler/${product.slug}`}>
                 Ürünü incele <HugeiconsIcon icon={ArrowRight01Icon} size={17} aria-hidden="true" />
               </Link>

@@ -1,3 +1,4 @@
+import { Badge } from '@/components/ui/badge'
 import {
   bookingServices,
   bookingStatuses,
@@ -11,9 +12,9 @@ export function BookingSummary({ receipt }: { receipt: BookingReceipt }) {
       <div>
         <dt>Durum</dt>
         <dd>
-          <span className="booking-status" data-status={receipt.status}>
+          <Badge variant={receipt.status === 'iptal' ? 'outline' : 'secondary'}>
             {bookingStatuses.find(({ value }) => value === receipt.status)?.label}
-          </span>
+          </Badge>
         </dd>
       </div>
       <div>

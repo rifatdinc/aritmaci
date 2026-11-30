@@ -1,12 +1,7 @@
 import '@fontsource-variable/geist'
-import '@fontsource/playfair-display/latin-500-italic.css'
-import '@fontsource/playfair-display/latin-ext-500-italic.css'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
-import { Button } from '@/components/ui/button'
-import { buildWhatsappUrl, getSiteSettings } from '@/lib/cms'
-import { WhatsappIcon } from '@hugeicons/core-free-icons'
-import { HugeiconsIcon } from '@hugeicons/react'
+import { getSiteSettings } from '@/lib/cms'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import './styles.css'
@@ -24,10 +19,6 @@ export const dynamic = 'force-dynamic'
 
 export default async function FrontendLayout({ children }: { children: ReactNode }) {
   const settings = await getSiteSettings()
-  const waHref = buildWhatsappUrl(
-    settings.whatsappNumber,
-    'Merhaba, su arıtma sistemleri ve ücretsiz keşif hakkında bilgi almak istiyorum.',
-  )
 
   return (
     <html lang="tr">
@@ -40,17 +31,6 @@ export default async function FrontendLayout({ children }: { children: ReactNode
           {children}
         </main>
         <SiteFooter settings={settings} />
-        <Button variant="whatsapp" size="lg" className="floating-whatsapp" asChild>
-          <a
-            href={waHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="WhatsApp ile iletişime geçin"
-          >
-            <HugeiconsIcon icon={WhatsappIcon} size={20} strokeWidth={1.65} aria-hidden="true" />
-            <span>WhatsApp</span>
-          </a>
-        </Button>
       </body>
     </html>
   )

@@ -12,7 +12,7 @@ import {
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardFooter } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { ArrowUpRight01Icon, WhatsappIcon } from '@hugeicons/core-free-icons'
+import { WhatsappIcon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -52,12 +52,9 @@ function ProductCards({
                   sizes="(min-width: 1300px) 300px, (min-width: 1080px) 24vw, (min-width: 540px) 46vw, calc(100vw - 36px)"
                   className="object-cover"
                 />
-                <span className="product-arrow">
-                  <HugeiconsIcon icon={ArrowUpRight01Icon} size={19} aria-hidden="true" />
-                </span>
               </div>
               <CardContent className="product-copy">
-                <Badge variant="secondary">{CATEGORY_LABELS[product.category]}</Badge>
+                <Badge variant="outline">{CATEGORY_LABELS[product.category]}</Badge>
                 <h3>{product.title}</h3>
               </CardContent>
             </Link>

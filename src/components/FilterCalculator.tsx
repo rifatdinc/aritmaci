@@ -5,7 +5,6 @@ import { Input } from '@/components/ui/input'
 import { Field, FieldLabel, FieldLegend, FieldSet } from '@/components/ui/field'
 import { Card } from '@/components/ui/card'
 import { FluidChoiceGroup } from '@/components/FluidChoiceGroup'
-import { WaterOrb } from '@/components/WaterOrb'
 import { CalendarDays } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
@@ -87,9 +86,7 @@ export function FilterCalculator() {
       </div>
       <div className="tool-output">
         <div aria-live="polite" aria-atomic="true">
-          <span className="result-label">
-            <WaterOrb state="breathing" /> Önerilen bakım tarihi
-          </span>
+          <span className="result-label">Önerilen bakım tarihi</span>
           {result ? (
             <>
               <h3>{result.date}</h3>
@@ -107,7 +104,7 @@ export function FilterCalculator() {
             </p>
           )}
         </div>
-        <Button variant="service" asChild>
+        <Button asChild>
           <Link href="/randevu?hizmet=bakim">
             <CalendarDays size={18} aria-hidden="true" /> Bakım randevusu al
           </Link>

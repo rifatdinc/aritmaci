@@ -8,11 +8,11 @@ export default function BookingError({ retry }: { retry: () => void }) {
   return (
     <div className="booking-page">
       <div className="shell">
-        <div className="booking-panel booking-result">
+        <div className="booking-panel booking-result rounded-xl border bg-card text-card-foreground shadow-xs">
           <h1>Randevu sayfası yüklenemedi</h1>
           <p>Biraz sonra tekrar deneyin veya iletişim sayfasından bize ulaşın.</p>
           <div className="action-row">
-            <Button variant="consultation" type="button" onClick={retry}>
+            <Button type="button" onClick={retry}>
               Tekrar dene
             </Button>
             <Button variant="outline" asChild>
