@@ -1,3 +1,5 @@
+import { Button } from '@/components/ui/button'
+import Link from 'next/link'
 import { QuoteForm } from '@/components/QuoteForm'
 import type { SiteSettingsDoc } from '@/lib/types'
 import {
@@ -26,6 +28,11 @@ export function ContactSection({
         <div className="contact-copy">
           <Heading>Ücretsiz keşif planlayalım</Heading>
           <p>Ev veya iş yerinizde suyu ölçelim, ihtiyacınıza uygun sistemi birlikte seçelim.</p>
+          <Button variant="consultation" className="contact-booking" asChild>
+            <Link href="/randevu">
+              Müsait randevuları gör <HugeiconsIcon icon={ArrowUpRight01Icon} aria-hidden="true" />
+            </Link>
+          </Button>
           <address className="contact-details">
             <a href={phoneHref}>
               <HugeiconsIcon icon={Call02Icon} size={21} aria-hidden="true" />

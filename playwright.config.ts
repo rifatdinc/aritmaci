@@ -5,6 +5,18 @@ import { defineConfig, devices } from '@playwright/test'
  * https://github.com/motdotla/dotenv
  */
 import 'dotenv/config'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+
+const baseURL = 'http://localhost:3107'
+if (!process.env.ARITMAN_E2E_DB_DIR) {
+  const directory = mkdtempSync(path.join(tmpdir(), 'aritman-e2e-'))
+  process.env.ARITMAN_E2E_DB_DIR = directory
+  process.once('exit', () => rmSync(directory, { recursive: true, force: true }))
+}
+process.env.DATABASE_URL = `file:${process.env.ARITMAN_E2E_DB_DIR}/test.db`
+process.env.PAYLOAD_SECRET = 'aritman-isolated-playwright-testing-secret'
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -22,7 +34,7 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('/')`. */
-    // baseURL: 'http://localhost:3000',
+    baseURL,
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
@@ -34,8 +46,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'pnpm dev',
-    reuseExistingServer: true,
-    url: 'http://localhost:3000',
+    command: 'pnpm dev --port 3107',
+    reuseExistingServer: false,
+    url: baseURL,
   },
 })

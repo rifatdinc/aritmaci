@@ -118,40 +118,46 @@ export function SiteHeader({ settings }: { settings: SiteSettingsDoc }) {
           <Brand settings={settings} />
           <Navigation pathname={pathname} />
           <Button variant="consultation" className="header-cta" asChild>
-            <Link href="/iletisim#kesif-formu">
-              Ücretsiz keşif{' '}
+            <Link href="/randevu">
+              Randevu al{' '}
               <HugeiconsIcon icon={ArrowUpRight01Icon} data-icon="inline-end" aria-hidden="true" />
             </Link>
           </Button>
-          <div className="mobile-menu">
-            <Sheet>
-              <SheetTrigger asChild>
-                <Button size="icon-lg" variant="outline" aria-label="Menüyü aç">
-                  <HugeiconsIcon icon={Menu01Icon} aria-hidden="true" />
-                </Button>
-              </SheetTrigger>
-              <SheetContent
-                aria-describedby={undefined}
-                className="w-[min(21rem,calc(100%-1rem))] overflow-y-auto"
-              >
-                <SheetHeader>
-                  <SheetTitle>Menü</SheetTitle>
-                </SheetHeader>
-                <Navigation pathname={pathname} mobile />
-                <SheetFooter>
-                  <SheetClose asChild>
-                    <Button variant="consultation" asChild>
-                      <Link href="/iletisim#kesif-formu">Ücretsiz keşif</Link>
-                    </Button>
-                  </SheetClose>
-                  <Button variant="outline" asChild>
-                    <a href={phoneHref}>
-                      <HugeiconsIcon icon={Call02Icon} aria-hidden="true" /> {settings.phoneDisplay}
-                    </a>
+          <div className="header-mobile-actions">
+            <Button variant="consultation" className="mobile-booking" asChild>
+              <Link href="/randevu">Randevu al</Link>
+            </Button>
+            <div className="mobile-menu">
+              <Sheet>
+                <SheetTrigger asChild>
+                  <Button size="icon-lg" variant="outline" aria-label="Menüyü aç">
+                    <HugeiconsIcon icon={Menu01Icon} aria-hidden="true" />
                   </Button>
-                </SheetFooter>
-              </SheetContent>
-            </Sheet>
+                </SheetTrigger>
+                <SheetContent
+                  aria-describedby={undefined}
+                  className="w-[min(21rem,calc(100%-1rem))] overflow-y-auto"
+                >
+                  <SheetHeader>
+                    <SheetTitle>Menü</SheetTitle>
+                  </SheetHeader>
+                  <Navigation pathname={pathname} mobile />
+                  <SheetFooter>
+                    <SheetClose asChild>
+                      <Button variant="consultation" asChild>
+                        <Link href="/randevu">Randevu al</Link>
+                      </Button>
+                    </SheetClose>
+                    <Button variant="outline" asChild>
+                      <a href={phoneHref}>
+                        <HugeiconsIcon icon={Call02Icon} aria-hidden="true" />{' '}
+                        {settings.phoneDisplay}
+                      </a>
+                    </Button>
+                  </SheetFooter>
+                </SheetContent>
+              </Sheet>
+            </div>
           </div>
         </div>
       </header>

@@ -30,6 +30,7 @@ export function QuoteForm({
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
+    if (submitting) return
     setSubmitting(true)
     setFeedback(null)
 
@@ -77,8 +78,8 @@ export function QuoteForm({
   return (
     <Card id="kesif-formu" className="quote-panel">
       <CardHeader>
-        <h2 id="quote-heading">Keşif talebi</h2>
-        <CardDescription>Telefon numaranızı bırakın, randevu için sizi arayalım.</CardDescription>
+        <h2 id="quote-heading">Sizi arayalım</h2>
+        <CardDescription>Sorunuzu veya teklif talebinizi ekibimize iletin.</CardDescription>
       </CardHeader>
       <CardContent>
         {feedback && (
@@ -108,6 +109,8 @@ export function QuoteForm({
             <Input
               id="quote-name"
               name="fullName"
+              minLength={2}
+              maxLength={100}
               autoComplete="name"
               required
               className="field-control"
@@ -122,6 +125,7 @@ export function QuoteForm({
             <Input
               id="quote-phone"
               name="phone"
+              maxLength={30}
               type="tel"
               autoComplete="tel"
               required
@@ -135,6 +139,7 @@ export function QuoteForm({
             <Input
               id="quote-district"
               name="district"
+              maxLength={100}
               placeholder="Gölcük / Kocaeli"
               className="field-control"
               value={district}
@@ -167,6 +172,7 @@ export function QuoteForm({
             <Textarea
               id="quote-message"
               name="message"
+              maxLength={1000}
               rows={3}
               className="field-control"
               value={message}
@@ -175,7 +181,7 @@ export function QuoteForm({
           </Field>
           <div className="action-row form-wide">
             <Button type="submit" variant="consultation" size="lg" disabled={submitting}>
-              {submitting ? 'Gönderiliyor…' : 'Keşif talebi gönder'}
+              {submitting ? 'Gönderiliyor…' : 'Talep gönder'}
               {submitting ? (
                 <ThinkingOrb state="working" size={20} theme="dark" aria-hidden="true" />
               ) : (

@@ -33,14 +33,14 @@ export function HeroSection({
           {settings.heroSubtitle && <p className="hero-description">{settings.heroSubtitle}</p>}
           <div className="action-row">
             <Button variant="consultation" size="lg" asChild>
-              <a href="#iletisim">
-                Ücretsiz keşif iste
+              <Link href="/randevu">
+                Ücretsiz keşif randevusu
                 <HugeiconsIcon
                   icon={ArrowUpRight01Icon}
                   data-icon="inline-end"
                   aria-hidden="true"
                 />
-              </a>
+              </Link>
             </Button>
             <Button variant="explore" size="lg" asChild>
               <Link href="#urunler">

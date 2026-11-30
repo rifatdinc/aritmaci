@@ -8,7 +8,12 @@ import {
   getSiteSettings,
   PRODUCT_IMAGES,
 } from '@/lib/cms'
-import { ArrowLeft01Icon, Call02Icon, Tick02Icon, WhatsappIcon } from '@hugeicons/core-free-icons'
+import {
+  ArrowLeft01Icon,
+  ArrowUpRight01Icon,
+  Tick02Icon,
+  WhatsappIcon,
+} from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Badge } from '@/components/ui/badge'
 import type { Metadata } from 'next'
@@ -34,7 +39,6 @@ export default async function ProductDetailPage({ params }: Props) {
     settings.whatsappNumber,
     `Merhaba, "${product.title}" için fiyat ve ücretsiz keşif randevusu almak istiyorum.`,
   )
-  const telHref = `tel:${settings.phoneDisplay.replace(/\s+/g, '')}`
   const specs = [
     ['Kapasite', product.capacity],
     ['Filtrasyon', product.stages],
@@ -84,11 +88,13 @@ export default async function ProductDetailPage({ params }: Props) {
                   WhatsApp&apos;tan fiyat al
                 </a>
               </Button>
-              <Button variant="outline" asChild>
-                <a href={telHref}>
-                  <HugeiconsIcon icon={Call02Icon} size={18} aria-hidden="true" />{' '}
-                  {settings.phoneDisplay}
-                </a>
+              <Button variant="consultation" asChild>
+                <Link href={product.category === 'filtre' ? '/randevu?hizmet=bakim' : '/randevu'}>
+                  {product.category === 'filtre'
+                    ? 'Bakım randevusu al'
+                    : 'Ücretsiz keşif randevusu'}
+                  <HugeiconsIcon icon={ArrowUpRight01Icon} aria-hidden="true" />
+                </Link>
               </Button>
             </div>
           </section>

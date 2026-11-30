@@ -34,7 +34,7 @@ export default async function ReferencesPage() {
             <p>Şebeke suyunuzu yerinde ölçüp ihtiyacınıza uygun kapasiteyi önerelim.</p>
           </div>
           <Button variant="consultation" asChild>
-            <Link href="/iletisim#kesif-formu">
+            <Link href="/randevu">
               Ücretsiz keşif{' '}
               <HugeiconsIcon icon={ArrowUpRight01Icon} size={18} aria-hidden="true" />
             </Link>

@@ -13,7 +13,7 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV DOCKER_BUILD=1
 ENV DATABASE_URL=file:./data/build-temp.db
-ENV PAYLOAD_SECRET=build-time-placeholder-secret
+ENV PAYLOAD_SECRET=aritman-build-only-placeholder-not-for-runtime
 RUN mkdir -p /app/data /app/media && corepack enable pnpm && pnpm run build
 
 FROM base AS runner

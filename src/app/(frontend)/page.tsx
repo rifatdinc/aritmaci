@@ -196,13 +196,13 @@ export default async function HomePage() {
               bakımı planlayabilirsiniz.
             </p>
             <Button variant="service" asChild>
-              <Link href="#iletisim">
-                Bakım için bize ulaşın{' '}
+              <Link href="/randevu?hizmet=bakim">
+                Servis saatlerini gör{' '}
                 <HugeiconsIcon icon={ArrowUpRight01Icon} size={17} aria-hidden="true" />
               </Link>
             </Button>
           </div>
-          <FilterCalculator whatsappNumber={settings.whatsappNumber} />
+          <FilterCalculator />
         </div>
       </section>
 

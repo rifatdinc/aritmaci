@@ -6,9 +6,8 @@ import { Field, FieldLabel, FieldLegend, FieldSet } from '@/components/ui/field'
 import { Card } from '@/components/ui/card'
 import { FluidChoiceGroup } from '@/components/FluidChoiceGroup'
 import { WaterOrb } from '@/components/WaterOrb'
-import { buildWhatsappUrl } from '@/lib/types'
-import { WhatsappIcon } from '@hugeicons/core-free-icons'
-import { HugeiconsIcon } from '@hugeicons/react'
+import { CalendarDays } from 'lucide-react'
+import Link from 'next/link'
 import { useState } from 'react'
 
 const dayInMs = 86_400_000
@@ -52,14 +51,10 @@ function calculateMaintenance(value: string, months: number) {
   return { date: dateFormat.format(next), days, percent, status }
 }
 
-export function FilterCalculator({ whatsappNumber }: { whatsappNumber: string }) {
+export function FilterCalculator() {
   const [lastDate, setLastDate] = useState('')
   const [months, setMonths] = useState(6)
   const result = calculateMaintenance(lastDate, months)
-  const waHref = buildWhatsappUrl(
-    whatsappNumber,
-    `Merhaba, filtre değişimi ve TDS kontrolü için randevu almak istiyorum.${result ? ` Önerilen bakım tarihim ${result.date}.` : ''}`,
-  )
 
   return (
     <Card id="filtre-bakim" className="tool-panel gap-0 py-0">
@@ -112,10 +107,10 @@ export function FilterCalculator({ whatsappNumber }: { whatsappNumber: string })
             </p>
           )}
         </div>
-        <Button variant="whatsapp" asChild>
-          <a href={waHref} target="_blank" rel="noopener noreferrer">
-            <HugeiconsIcon icon={WhatsappIcon} size={18} aria-hidden="true" /> Bakım randevusu al
-          </a>
+        <Button variant="service" asChild>
+          <Link href="/randevu?hizmet=bakim">
+            <CalendarDays size={18} aria-hidden="true" /> Bakım randevusu al
+          </Link>
         </Button>
       </div>
     </Card>

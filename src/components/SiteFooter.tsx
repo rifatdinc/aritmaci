@@ -10,6 +10,8 @@ const links = [
 ]
 
 const tools = [
+  ['Randevu al', '/randevu'],
+  ['Randevumu sorgula', '/randevu/sorgula'],
   ['Cihaz seçim rehberi', '/#cihaz-secimi'],
   ['Filtre bakım hesabı', '/#filtre-bakim'],
   ['Sık sorulan sorular', '/#sss'],

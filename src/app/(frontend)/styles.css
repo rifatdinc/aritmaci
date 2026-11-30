@@ -2085,3 +2085,25 @@
     margin-block-end: 1.25rem;
   }
 }
+
+.header-mobile-actions {
+  display: none;
+}
+
+.contact-booking {
+  margin-block: 0.9rem 0.25rem;
+}
+
+@media (max-width: 56rem) {
+  .header-mobile-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.42rem;
+  }
+
+  .header-mobile-actions .mobile-booking {
+    min-block-size: 2.5rem;
+    padding-inline: clamp(0.55rem, 2vw, 0.85rem);
+    white-space: nowrap;
+  }
+}

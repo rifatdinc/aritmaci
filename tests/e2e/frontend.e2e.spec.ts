@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test'
 
 test('opens the Aritman homepage and reaches the product catalog', async ({ page }) => {
-  await page.goto('http://localhost:3000')
+  await page.goto('')
 
   await expect(page).toHaveTitle('Aritman | Su Arıtma Sistemleri')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Ücretsiz keşif iste' })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: 'Ücretsiz keşif randevusu' })).toHaveAttribute(
     'href',
-    '#iletisim',
+    '/randevu',
   )
 
   await page
@@ -19,7 +19,7 @@ test('opens the Aritman homepage and reaches the product catalog', async ({ page
 })
 
 test('floats the navigation after scrolling and keeps section links below it', async ({ page }) => {
-  await page.goto('http://localhost:3000')
+  await page.goto('')
   const header = page.locator('.site-header')
   const bar = header.locator('.header-inner')
 
@@ -39,7 +39,7 @@ test('floats the navigation after scrolling and keeps section links below it', a
 
 test('fits all five filtration stages above the panel on a tablet', async ({ page }) => {
   await page.setViewportSize({ width: 768, height: 1024 })
-  await page.goto('http://localhost:3000')
+  await page.goto('')
 
   const list = page.getByRole('tablist', { name: 'Arıtma aşamaları' })
   const membrane = list.getByRole('tab', { name: '04 RO membran' })
@@ -71,7 +71,7 @@ test('keeps water flowing between stages and supports pausing and reduced motion
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await page.goto('http://localhost:3000/#filtration-heading')
+  await page.goto('/#filtration-heading')
   const canvas = page.locator('canvas.filtration-canvas')
   const readFrame = () => canvas.evaluate((element: HTMLCanvasElement) => element.toDataURL())
   const readTwoFrames = () =>
@@ -110,7 +110,7 @@ test('cycles the visible filtration stages every four seconds and can be paused'
 }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.clock.install()
-  await page.goto('http://localhost:3000')
+  await page.goto('')
 
   const list = page.getByRole('tablist', { name: 'Arıtma aşamaları' })
   const progress = page.locator('.stage-progress')

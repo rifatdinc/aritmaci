@@ -1,4 +1,10 @@
-// Any setup scripts you might need go here
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+import { afterAll } from 'vitest'
 
-// Load .env files
-import 'dotenv/config'
+const directory = mkdtempSync(path.join(tmpdir(), 'aritman-vitest-'))
+process.env.DATABASE_URL = `file:${path.join(directory, 'test.db')}`
+process.env.PAYLOAD_SECRET = 'aritman-isolated-integration-testing-secret'
+
+afterAll(() => rmSync(directory, { recursive: true, force: true }))

@@ -1,7 +1,7 @@
 {
   "name": "aritman",
   "version": "1.0.0",
-  "description": "A blank template to get started with Payload 3.0",
+  "description": "Aritman su arıtma sitesi ve servis randevu sistemi",
   "license": "MIT",
   "type": "module",
   "scripts": {

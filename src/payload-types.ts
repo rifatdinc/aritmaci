@@ -72,6 +72,7 @@ export interface Config {
     testimonials: Testimonial;
     faqs: Faq;
     'quote-requests': QuoteRequest;
+    appointments: Appointment;
     media: Media;
     'home-videos': HomeVideo;
     users: User;
@@ -87,6 +88,7 @@ export interface Config {
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
     'quote-requests': QuoteRequestsSelect<false> | QuoteRequestsSelect<true>;
+    appointments: AppointmentsSelect<false> | AppointmentsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     'home-videos': HomeVideosSelect<false> | HomeVideosSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -101,9 +103,11 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     'site-settings': SiteSetting;
+    'booking-settings': BookingSetting;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    'booking-settings': BookingSettingsSelect<false> | BookingSettingsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -291,6 +295,31 @@ export interface QuoteRequest {
   createdAt: string;
 }
 /**
+ * Ziyaret öncesi müşteriyi arayın ve durumu güncelleyin. İptal edilen saat yeniden açılır.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "appointments".
+ */
+export interface Appointment {
+  id: number;
+  /**
+   * Kaydedildiğinde otomatik oluşur.
+   */
+  reference?: string | null;
+  slotKey?: string | null;
+  status: 'bekliyor' | 'onaylandi' | 'tamamlandi' | 'iptal';
+  visitDate: string;
+  visitTime: '09:00' | '11:00' | '14:00' | '16:00';
+  service: 'kesif' | 'bakim' | 'servis';
+  fullName: string;
+  phone: string;
+  district: string;
+  note?: string | null;
+  staffNote?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Yayındaki videolardan en son kaydedilen ana sayfada görünür.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -393,6 +422,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'quote-requests';
         value: number | QuoteRequest;
+      } | null)
+    | ({
+        relationTo: 'appointments';
+        value: number | Appointment;
       } | null)
     | ({
         relationTo: 'media';
@@ -524,6 +557,25 @@ export interface QuoteRequestsSelect<T extends boolean = true> {
   serviceType?: T;
   message?: T;
   status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "appointments_select".
+ */
+export interface AppointmentsSelect<T extends boolean = true> {
+  reference?: T;
+  slotKey?: T;
+  status?: T;
+  visitDate?: T;
+  visitTime?: T;
+  service?: T;
+  fullName?: T;
+  phone?: T;
+  district?: T;
+  note?: T;
+  staffNote?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -706,6 +758,27 @@ export interface SiteSetting {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "booking-settings".
+ */
+export interface BookingSetting {
+  id: number;
+  /**
+   * Kapatıldığında müşteriler mevcut randevularını takip edebilir.
+   */
+  enabled?: boolean | null;
+  /**
+   * 09:00, 11:00, 14:00 ve 16:00 seçeneklerinden kullanacaklarınızı virgülle ayırın. Saatler Türkiye saatidir.
+   */
+  hours: string;
+  /**
+   * Her satıra bir tarih girin (YYYY-AA-GG). Yeni online taleplere uygulanır. Mevcut randevuları Randevular bölümünden yönetin.
+   */
+  closedDates?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings_select".
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
@@ -734,6 +807,18 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   aboutHeading?: T;
   aboutBody?: T;
   founderBio?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "booking-settings_select".
+ */
+export interface BookingSettingsSelect<T extends boolean = true> {
+  enabled?: T;
+  hours?: T;
+  closedDates?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

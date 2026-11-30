@@ -10,13 +10,18 @@ async function seed() {
   console.log('Aritman CMS baslangic verileri yukleniyor...')
 
   // 1. Admin kullanici (yoksa olustur)
-  const adminEmail = process.env.SEED_ADMIN_EMAIL || 'admin@aritman.com.tr'
-  const adminPassword = process.env.SEED_ADMIN_PASSWORD || 'Aritman2026!'
   const existingUsers = await payload.find({
     collection: 'users',
     limit: 1,
   })
   if (existingUsers.totalDocs === 0) {
+    const adminEmail = process.env.SEED_ADMIN_EMAIL?.trim()
+    const adminPassword = process.env.SEED_ADMIN_PASSWORD
+    if (!adminEmail || !adminPassword || adminPassword.length < 12) {
+      throw new Error(
+        'İlk yönetici için SEED_ADMIN_EMAIL ve en az 12 karakterli SEED_ADMIN_PASSWORD tanımlayın.',
+      )
+    }
     await payload.create({
       collection: 'users',
       data: {
@@ -26,6 +31,11 @@ async function seed() {
       },
     })
     console.log(`Yonetici olusturuldu: ${adminEmail}`)
+  }
+
+  if (process.argv.includes('--admin-only')) {
+    await payload.destroy()
+    return
   }
 
   // 2. Medya gorsellerini yukle (idempotent)
@@ -507,7 +517,7 @@ async function seed() {
   }
 
   console.log('Seed islemi basariyla tamamlandi.')
-  process.exit(0)
+  await payload.destroy()
 }
 
 seed().catch((err) => {

@@ -1,56 +1,70 @@
-# Aritman Su Arıtma Sistemleri — Web Sitesi & Türkçe CMS
+# Aritman Su Arıtma Sistemleri
 
-Next.js 16 + Payload CMS 3 + SQLite ile geliştirilmiş, dış servis bağımlılığı olmayan, tek Docker container üzerinde çalışabilen modern kurumsal web sitesi ve Türkçe yönetim paneli.
+Kurumsal site, ürün kataloğu, online servis randevusu ve Türkçe yönetim paneli. Next.js ve Payload CMS aynı SQLite dosyasını kullanır.
 
-## Özellikler
-- **Modern, hızlı kurumsal vitrin:** Ana sayfa, kategorili ürün kataloğu (`/urunler`), ürün detay sayfaları (`/urunler/[slug]`), sektör filtreli referanslar (`/referanslar`) ve iletişim/keşif sayfası (`/iletisim`).
-- **İnteraktif araçlar:** 2 adımlı Cihaz Seçim Rehberi ve Filtre Bakım Tarihi Hesaplayıcı.
-- **%100 Türkçe Yönetim Paneli (`/admin`):**
-  - **Ürünler & Cihazlar:** Yeni cihaz ekleme, fotoğraf yükleme, teknik özellik ve kapasite güncelleme.
-  - **Referanslar & Montajlar:** Kurumsal referans ve fotoğraflı montaj galerisi yönetimi.
-  - **Müşteri Yorumları** & **Sık Sorulan Sorular (SSS)**.
-  - **Teklif & Keşif Talepleri:** Sitedeki formdan gelen tüm müşteri talepleri panelde toplanır ve durum takibi (`Yeni Talep`, `Arandı`, `Keşif Planlandı`, `Tamamlandı`) yapılır.
-  - **Site Ayarları:** Telefon, WhatsApp numarası, adres, çalışma saatleri, özel logo ve ana sayfa metinleri tek yerden güncellenir.
+## Yerel kurulum
 
-## Yerel Geliştirme
+Node.js 22.23.5 ve pnpm 10 ile doğrulandı.
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 cp .env.example .env
-pnpm seed        # Örnek veriler, görseller ve ilk yönetici hesabını oluşturur
-pnpm dev         # http://localhost:3000 ve http://localhost:3000/admin
+openssl rand -hex 32
 ```
 
-Varsayılan ilk yönetici (kurulum sonrası panelden şifreyi değiştirin):
-- **E-posta:** `admin@aritman.com.tr`
-- **Şifre:** `Aritman2026!`
+Üretilen anahtarı `PAYLOAD_SECRET` alanına yazın. İlk yönetici için `SEED_ADMIN_EMAIL` ve en az 12 karakterli `SEED_ADMIN_PASSWORD` değerlerini belirleyin.
 
-## VPS / Docker ile Yayına Alma
+```bash
+pnpm seed        # Yerelde örnek içerik, medya ve ilk yönetici
+pnpm dev
+```
 
-1. Sunucuda `.env` dosyasını oluşturun:
-   ```bash
-   cp .env.example .env
-   # PAYLOAD_SECRET için güçlü anahtar üretin:
-   openssl rand -hex 32
-   ```
-2. Kalıcı veri klasörlerini oluşturup mevcut veritabanı/medya varsa kopyalayın:
+Site [localhost:3000](http://localhost:3000), yönetim paneli [localhost:3000/admin](http://localhost:3000/admin) adresindedir.
+
+## Randevuları yönetme
+
+- Müşteri `/randevu` üzerinden ücretsiz keşif, filtre bakımı veya teknik servis seçer. Tercih ettiği saat ekip telefonla doğrulayana kadar **Onay bekliyor** durumunda tutulur.
+- Müşteri `/randevu/sorgula` üzerinden takip kodu ve telefonla durumu kontrol edebilir. Ziyaret başlamadan önce bekleyen veya onaylanan randevuyu iptal edebilir. İptal edilen saat, takvim kuralları uygunsa tekrar açılır.
+- Ekip **Müşteri Talepleri → Randevular** ekranından telefonla teyit verir, tarih ve saati düzenler, durum günceller ve ekip notu ekler. Sistem aynı saati tek ziyaret için ayırır. **Teklif & Keşif Talepleri** genel iletişim formundan gelen geri arama isteklerini gösterir.
+- **Müşteri Talepleri → Randevu ayarları** ekranında online alımı durdurabilir, hafta içi sunulan saatleri seçebilir ve kapalı tarihleri belirleyebilirsiniz. Varsayılan saatler Türkiye saatiyle 09.00, 11.00, 14.00 ve 16.00. Site, önümüzdeki 30 gün içinde en az 24 saat sonrasına talep alır. Ayar değişiklikleri yeni taleplere uygulanır.
+- Takip kodu müşteriye ekranda verilir. Onay ve adres teyidini ekip telefonla yapar.
+
+## Yayına alma
+
+1. Mevcut kurulumda `data/` ve `media/` klasörlerini taşıyın. Uygulama ilk üretim isteğinde gerekli tabloları ekler. Yeni kurulumda klasörleri oluşturun, `.env` dosyasını hazırlayın ve siteyi erişime açmadan ilk yöneticiyi oluşturun.
+
    ```bash
    mkdir -p data media
-   ```
-3. Tek komutla derleyip başlatın:
-   ```bash
-   docker compose up -d --build
-   ```
-4. Caddy veya Nginx ile `aritman.com.tr` domainini `http://127.0.0.1:3000` adresine yönlendirin (otomatik HTTPS).
-   Caddy örneği:
-   ```caddy
-   aritman.com.tr, www.aritman.com.tr {
-       reverse_proxy 127.0.0.1:3000
-   }
+   pnpm install --frozen-lockfile
+   NODE_ENV=production pnpm seed --admin-only
    ```
 
-## Yedekleme
-Tüm veritabanı ve yüklenen fotoğraflar yalnızca `data/` ve `media/` klasörlerindedir:
+2. Linux sunucuda Compose içindeki uygulama kullanıcısına veri ve medya yazma izni verin. Bağlı klasörlerde mevcut dağıtımın dosya sahipliğini kontrol edin.
+
+   ```bash
+   sudo chown -R 1001:1001 data media
+   docker compose up -d --build
+   ```
+
+3. HTTPS ters vekil sunucusunu yerel 3000 portuna yönlendirin. `/admin` üzerinden iletişim bilgilerini, hizmet bölgesini, çalışma saatlerini, ürünleri ve randevu takvimini doğrulayın. Docker, veritabanı ile yüklenen medyayı bağlı klasörlerde saklar. SQLite dosyasını tek uygulama örneği kullanır.
+
+Docker dışı yerel üretim doğrulaması için `pnpm build && pnpm start` çalıştırın.
+
+## Test ve yedek
+
 ```bash
-tar -czf aritman-yedek-$(date +%F).tar.gz data/ media/
+pnpm exec playwright install chromium
+pnpm lint
+pnpm test
+pnpm build
+```
+
+Testler geçici SQLite dosyalarıyla çalışır. Tarayıcı test sunucusu 3107 portunu kullanır.
+
+Tutarlı bir dosya yedeği almak için uygulamayı durdurup `data/` ve `media/` klasörlerini birlikte arşivleyin.
+
+```bash
+docker compose stop
+tar -czf "aritman-yedek-$(date +%F).tar.gz" data/ media/
+docker compose up -d
 ```
