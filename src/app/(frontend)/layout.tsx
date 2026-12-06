@@ -2,17 +2,18 @@ import '@fontsource-variable/geist'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
 import { getSiteSettings } from '@/lib/cms'
+import { getSiteOrigin, siteDescription, siteTitle } from '@/lib/seo'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import './styles.css'
 
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteOrigin()),
   title: {
-    default: 'Aritman | Su Arıtma Sistemleri',
+    default: siteTitle,
     template: '%s | Aritman',
   },
-  description:
-    'Gölcük, Kocaeli ve İstanbul’da evsel ve kurumsal su arıtma, su yumuşatma ve filtre bakımı. Yerinde su analizi ve ücretsiz keşif.',
+  description: siteDescription,
 }
 
 export const dynamic = 'force-dynamic'

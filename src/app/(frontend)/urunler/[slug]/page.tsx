@@ -8,6 +8,7 @@ import {
   getSiteSettings,
   PRODUCT_IMAGES,
 } from '@/lib/cms'
+import { productPath, socialMetadata } from '@/lib/seo'
 import {
   ArrowLeft01Icon,
   ArrowUpRight01Icon,
@@ -25,8 +26,24 @@ type Props = { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await getProductBySlug((await params).slug)
-  if (!product) return { title: 'Ürün bulunamadı' }
-  return { title: product.title, description: product.summary }
+  if (!product) return { title: 'Ürün bulunamadı', robots: { index: false } }
+
+  const path = productPath(product.slug)
+  const media = typeof product.image === 'object' ? product.image : null
+  return {
+    title: product.title,
+    description: product.summary,
+    alternates: { canonical: path },
+    ...socialMetadata({
+      title: `${product.title} | Aritman`,
+      description: product.summary,
+      path,
+      image: {
+        url: getMediaUrl(media, PRODUCT_IMAGES[product.category]),
+        alt: media?.alt || product.title,
+      },
+    }),
+  }
 }
 
 export default async function ProductDetailPage({ params }: Props) {

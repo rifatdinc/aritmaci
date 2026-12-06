@@ -19,10 +19,14 @@ import {
   getSiteSettings,
   getTestimonials,
 } from '@/lib/cms'
+import { getSiteOrigin, siteDescription, siteTitle, socialMetadata } from '@/lib/seo'
 import { ArrowUpRight01Icon, CheckmarkCircle02Icon, StarIcon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
+import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
+
+const heroImageFallback = '/images/hero-kitchen.jpg'
 
 const installationSteps = [
   {
@@ -41,6 +45,23 @@ const installationSteps = [
       'Çıkış suyunu birlikte ölçer, filtre değişim aralıklarını paylaşırız. Cihazınız iki yıl garantilidir.',
   },
 ]
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { heroImage } = await getSiteSettings()
+  return {
+    alternates: { canonical: '/' },
+    ...socialMetadata({
+      title: siteTitle,
+      description: siteDescription,
+      path: '/',
+      image: {
+        url: getMediaUrl(heroImage, heroImageFallback),
+        alt:
+          (typeof heroImage === 'object' && heroImage?.alt) || 'Mutfak tezgâhındaki arıtma musluğu',
+      },
+    }),
+  }
+}
 
 export default async function HomePage() {
   const [settings, products, references, testimonials, faqs, video] = await Promise.all([
@@ -62,6 +83,7 @@ export default async function HomePage() {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     name: settings.companyName,
+    url: new URL('/', getSiteOrigin()).href,
     telephone: settings.phoneDisplay,
     email: settings.email,
     address: {
@@ -82,7 +104,7 @@ export default async function HomePage() {
       />
       <HeroSection
         settings={settings}
-        heroImageUrl={getMediaUrl(settings.heroImage, '/images/hero-kitchen.jpg')}
+        heroImageUrl={getMediaUrl(settings.heroImage, heroImageFallback)}
       />
 
       <section id="urunler" className="page-section" aria-labelledby="products-heading">

@@ -3,6 +3,7 @@ import { getProducts, getSiteSettings } from '@/lib/cms'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/urunler' },
   title: 'Su arıtma cihazları',
   description:
     'Evsel ters osmoz cihazları, kurumsal su arıtma, reçineli yumuşatma ve filtre bakım setleri.',

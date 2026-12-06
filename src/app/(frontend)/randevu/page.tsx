@@ -9,16 +9,25 @@ import { BookingForm } from './BookingForm'
 import { readBookingState } from './native-state'
 import './booking.css'
 
-export const metadata: Metadata = {
+const bookingMetadata: Metadata = {
   title: 'Servis randevusu',
   description: 'Ücretsiz su analizi, filtre bakımı ve teknik servis için uygun gün ve saati seçin.',
 }
 
-export default async function BookingPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ hizmet?: string | string[]; sonuc?: string }>
-}) {
+type BookingPageProps = {
+  searchParams: Promise<{ hizmet?: string | string[]; sonuc?: string | string[] }>
+}
+
+export async function generateMetadata({ searchParams }: BookingPageProps): Promise<Metadata> {
+  const { sonuc } = await searchParams
+  if (sonuc !== undefined) {
+    return { ...bookingMetadata, robots: { index: false, follow: true } }
+  }
+
+  return { ...bookingMetadata, alternates: { canonical: '/randevu' } }
+}
+
+export default async function BookingPage({ searchParams }: BookingPageProps) {
   const [{ hizmet, sonuc }, settings, payload] = await Promise.all([
     searchParams,
     getSiteSettings(),

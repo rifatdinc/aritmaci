@@ -1,17 +1,12 @@
 import type { HomeVideo } from '@/payload-types'
 import config from '@/payload.config'
 import { getPayload } from 'payload'
-import type {
-  FaqDoc,
-  ProductDoc,
-  ReferenceDoc,
-  SiteSettingsDoc,
-  TestimonialDoc,
-} from './types'
+import { cache } from 'react'
+import type { FaqDoc, ProductDoc, ReferenceDoc, SiteSettingsDoc, TestimonialDoc } from './types'
 
 export * from './types'
 
-export async function getSiteSettings(): Promise<SiteSettingsDoc> {
+export const getSiteSettings = cache(async (): Promise<SiteSettingsDoc> => {
   const payload = await getPayload({ config })
   const data = (await payload.findGlobal({
     slug: 'site-settings',
@@ -50,8 +45,7 @@ export async function getSiteSettings(): Promise<SiteSettingsDoc> {
           ],
     founderName: data?.founderName || 'Murat Bayram',
     founderRole: data?.founderRole || 'Kurucu ve Genel Müdür',
-    aboutHeading:
-      data?.aboutHeading || '20 yıldır tek işimiz: güvenle içilen, temiz ve dengeli su',
+    aboutHeading: data?.aboutHeading || '20 yıldır tek işimiz: güvenle içilen, temiz ve dengeli su',
     aboutBody:
       data?.aboutBody ||
       "Aritman Su Arıtma Sistemleri, 20 yılı aşkın sektör deneyimiyle Gölcük, Kocaeli ve İstanbul genelinde 5.000'den fazla ev, kafe, restoran ve kamu kurumuna profesyonel su arıtma çözümleri sunmuştur.",
@@ -59,7 +53,7 @@ export async function getSiteSettings(): Promise<SiteSettingsDoc> {
       data?.founderBio ||
       '20 yıllık saha tecrübesiyle doğru keşif, temiz montaj işçiliği ve düzenli filtre takibi.',
   }
-}
+})
 
 export async function getProducts(): Promise<ProductDoc[]> {
   const payload = await getPayload({ config })
@@ -72,7 +66,20 @@ export async function getProducts(): Promise<ProductDoc[]> {
   return res.docs as unknown as ProductDoc[]
 }
 
-export async function getProductBySlug(slug: string): Promise<ProductDoc | null> {
+export async function getSitemapProducts() {
+  const payload = await getPayload({ config })
+  const { docs } = await payload.find({
+    collection: 'products',
+    sort: 'slug',
+    pagination: false,
+    depth: 0,
+    select: { slug: true, updatedAt: true },
+    overrideAccess: false,
+  })
+  return docs
+}
+
+export const getProductBySlug = cache(async (slug: string): Promise<ProductDoc | null> => {
   const payload = await getPayload({ config })
   const res = await payload.find({
     collection: 'products',
@@ -81,7 +88,7 @@ export async function getProductBySlug(slug: string): Promise<ProductDoc | null>
     depth: 1,
   })
   return (res.docs[0] as unknown as ProductDoc) || null
-}
+})
 
 export async function getReferences(): Promise<ReferenceDoc[]> {
   const payload = await getPayload({ config })

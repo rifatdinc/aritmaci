@@ -7,6 +7,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/referanslar' },
   title: 'Referanslar',
   description:
     'TRT yayın merkezleri, Kocaeli Büyükşehir Belediyesi birimleri, kafe, restoran ve ev tipi su arıtma kurulum referanslarımız.',

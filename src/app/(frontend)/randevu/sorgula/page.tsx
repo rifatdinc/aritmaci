@@ -7,6 +7,7 @@ import { readBookingState } from '../native-state'
 import { LookupForm } from './LookupForm'
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: true },
   title: 'Randevu sorgula',
   description: 'Takip kodunuzla servis randevunuzun durumunu görüntüleyin.',
 }
