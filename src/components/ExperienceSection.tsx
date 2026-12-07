@@ -5,33 +5,39 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import Image from 'next/image'
 import Link from 'next/link'
 
-export function TestimonialsSection({
-  reviews,
+export function ExperienceSection({
+  entries,
+  kind,
   preview = false,
 }: {
-  reviews: Testimonial[]
+  entries: Testimonial[]
+  kind: Testimonial['kind']
   preview?: boolean
 }) {
-  if (!reviews.length) return null
+  if (!entries.length) return null
 
-  const visibleReviews = preview ? reviews.slice(0, 3) : reviews
+  const gallery = kind === 'field'
+  const id = gallery ? 'saha-galerisi' : 'musteri-deneyimleri'
+  const title = gallery ? 'Sahadan fotoğraf ve videolar' : 'Müşteri deneyimleri'
 
   return (
     <section
-      id="musteri-deneyimleri"
+      id={id}
       className={preview ? 'shell page-section' : 'page-section'}
-      aria-labelledby="testimonials-title"
+      aria-labelledby={id + '-baslik'}
     >
       <div className="section-heading">
-        <h2 id="testimonials-title">Müşteri deneyimleri</h2>
-        {preview && reviews.length > visibleReviews.length && (
+        <h2 id={id + '-baslik'}>{title}</h2>
+        {preview && (
           <Button variant="outline" asChild>
-            <Link href="/referanslar#musteri-deneyimleri">Tüm müşteri deneyimleri</Link>
+            <Link href={`/referanslar#${id}`}>
+              {gallery ? 'Galerinin tamamını gör' : 'Tüm müşteri deneyimleri'}
+            </Link>
           </Button>
         )}
       </div>
       <div className="review-grid">
-        {visibleReviews.map((review) => {
+        {entries.map((review) => {
           const poster = typeof review.poster === 'object' ? review.poster : null
           const authorId = `testimonial-author-${review.id}`
 
@@ -66,29 +72,31 @@ export function TestimonialsSection({
                   <Image src={poster.url} alt={poster.alt} fill unoptimized />
                 </div>
               ) : null}
-              <div className="review-copy">
-                {review.rating && (
-                  <div
-                    className="rating"
-                    role="img"
-                    aria-label={`5 üzerinden ${review.rating} puan`}
-                  >
-                    {Array.from({ length: review.rating }, (_, index) => (
-                      <HugeiconsIcon
-                        key={index}
-                        icon={StarIcon}
-                        size={17}
-                        fill="currentColor"
-                        aria-hidden="true"
-                      />
-                    ))}
-                  </div>
-                )}
-                <blockquote>{review.quote}</blockquote>
-              </div>
-              <figcaption>
+              {!gallery && (
+                <div className="review-copy">
+                  {review.rating && (
+                    <div
+                      className="rating"
+                      role="img"
+                      aria-label={`5 üzerinden ${review.rating} puan`}
+                    >
+                      {Array.from({ length: review.rating }, (_, index) => (
+                        <HugeiconsIcon
+                          key={index}
+                          icon={StarIcon}
+                          size={17}
+                          fill="currentColor"
+                          aria-hidden="true"
+                        />
+                      ))}
+                    </div>
+                  )}
+                  <blockquote>{review.quote}</blockquote>
+                </div>
+              )}
+              <figcaption className={gallery ? 'field-gallery-caption' : undefined}>
                 <strong id={authorId}>{review.author}</strong>
-                {review.verified && (
+                {!gallery && review.verified && (
                   <HugeiconsIcon
                     icon={CheckmarkCircle02Icon}
                     size={16}
@@ -97,6 +105,7 @@ export function TestimonialsSection({
                   />
                 )}
                 <small>{[review.location, review.productName].filter(Boolean).join(' · ')}</small>
+                {gallery && <p>{review.quote}</p>}
               </figcaption>
             </figure>
           )

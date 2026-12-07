@@ -248,16 +248,17 @@ export interface Reference {
   createdAt: string;
 }
 /**
- * Yazılı veya videolu müşteri deneyimlerini ana sayfada ve Referanslar’da yayınlayın.
+ * Müşteri deneyimlerini, kurulum fotoğraflarını ve servis videolarını yayınlayın.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "testimonials".
  */
 export interface Testimonial {
   id: number;
+  kind: 'review' | 'field';
   published?: boolean | null;
   author: string;
-  location: string;
+  location?: string | null;
   productName: string;
   quote: string;
   poster?: (number | null) | TestimonialPhoto;
@@ -563,6 +564,7 @@ export interface ReferencesSelect<T extends boolean = true> {
  * via the `definition` "testimonials_select".
  */
 export interface TestimonialsSelect<T extends boolean = true> {
+  kind?: T;
   published?: T;
   author?: T;
   location?: T;

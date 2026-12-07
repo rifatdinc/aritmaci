@@ -1017,19 +1017,23 @@
 
 .review-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(16rem, 30%)), 1fr));
   gap: 1rem;
+}
+.review-grid:has(> :only-child) {
+  grid-template-columns: minmax(0, 28rem);
 }
 .review-entry {
   display: flex;
   flex-direction: column;
   margin: 0;
-  overflow: hidden;
+  overflow: clip;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--card);
 }
-#musteri-deneyimleri {
+#musteri-deneyimleri,
+#saha-galerisi {
   scroll-margin-block-start: 4rem;
 }
 .review-video,
@@ -1074,6 +1078,15 @@
   flex-basis: 100%;
   color: var(--muted-foreground);
   font-size: 0.73rem;
+}
+.review-entry .field-gallery-caption {
+  padding-block-start: 1rem;
+}
+.field-gallery-caption p {
+  flex-basis: 100%;
+  margin-block-start: 0.375rem;
+  color: var(--muted-foreground);
+  line-height: 1.45;
 }
 .about-section {
   background: var(--muted);
@@ -1409,7 +1422,6 @@
   .detail-layout,
   .tool-panel,
   .reference-directory,
-  .review-grid,
   .reference-photos {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -1,7 +1,7 @@
 import { ReferenceGrid } from '@/components/ReferenceGrid'
-import { TestimonialsSection } from '@/components/TestimonialsSection'
+import { ExperienceSection } from '@/components/ExperienceSection'
 import { Button } from '@/components/ui/button'
-import { getReferences, getTestimonials } from '@/lib/cms'
+import { getExperienceEntries, getReferences } from '@/lib/cms'
 import { ArrowUpRight01Icon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import type { Metadata } from 'next'
@@ -15,7 +15,11 @@ export const metadata: Metadata = {
 }
 
 export default async function ReferencesPage() {
-  const [references, reviews] = await Promise.all([getReferences(), getTestimonials()])
+  const [references, reviews, fieldMedia] = await Promise.all([
+    getReferences(),
+    getExperienceEntries('review'),
+    getExperienceEntries('field'),
+  ])
 
   return (
     <>
@@ -26,11 +30,26 @@ export default async function ReferencesPage() {
             Kocaeli ve İstanbul’da evler, işletmeler ve kamu kurumları için tamamladığımız
             kurulumlar.
           </p>
+          {(reviews.length > 0 || fieldMedia.length > 0) && (
+            <nav className="mt-5 flex flex-wrap gap-2" aria-label="Referanslar bölümleri">
+              {reviews.length > 0 && (
+                <Button variant="outline" asChild>
+                  <Link href="#musteri-deneyimleri">Müşteri deneyimleri</Link>
+                </Button>
+              )}
+              {fieldMedia.length > 0 && (
+                <Button variant="outline" asChild>
+                  <Link href="#saha-galerisi">Saha galerisi</Link>
+                </Button>
+              )}
+            </nav>
+          )}
         </div>
       </div>
       <section className="shell page-content" aria-label="Kurulumlar">
         <ReferenceGrid references={references} />
-        <TestimonialsSection reviews={reviews} />
+        <ExperienceSection entries={reviews} kind="review" />
+        <ExperienceSection entries={fieldMedia} kind="field" />
         <div className="inline-cta">
           <div>
             <h2>Sizin için de bir sistem seçelim</h2>

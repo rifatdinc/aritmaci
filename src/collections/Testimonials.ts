@@ -5,14 +5,23 @@ export const Testimonials: CollectionConfig = {
   slug: 'testimonials',
   labels: {
     singular: 'Müşteri Yorumu',
-    plural: 'Müşteri Yorumları',
+    plural: 'Müşteri Yorumları ve Saha Galerisi',
   },
   admin: {
     useAsTitle: 'author',
     group: 'İçerik Yönetimi',
-    defaultColumns: ['author', 'productName', 'published', 'order'],
-    description:
-      'Yazılı veya videolu müşteri deneyimlerini ana sayfada ve Referanslar’da yayınlayın.',
+    defaultColumns: ['author', 'kind', 'published', 'order'],
+    description: 'Müşteri deneyimlerini, kurulum fotoğraflarını ve servis videolarını yayınlayın.',
+  },
+  hooks: {
+    beforeValidate: [
+      ({ data, operation }) => {
+        if (data && (operation === 'create' || data.location !== undefined)) {
+          data.location = data.location?.trim() ?? ''
+        }
+        return data
+      },
+    ],
   },
   access: {
     read: ({ req }) => (req.user ? true : { published: { equals: true } }),
@@ -53,6 +62,18 @@ export const Testimonials: CollectionConfig = {
   ],
   fields: [
     {
+      name: 'kind',
+      label: 'İçerik türü',
+      type: 'select',
+      required: true,
+      defaultValue: 'review',
+      options: [
+        { label: 'Müşteri yorumu', value: 'review' },
+        { label: 'Saha galerisi', value: 'field' },
+      ],
+      admin: { position: 'sidebar' },
+    },
+    {
       name: 'published',
       type: 'checkbox',
       label: 'Yayınla',
@@ -65,7 +86,7 @@ export const Testimonials: CollectionConfig = {
         {
           name: 'author',
           type: 'text',
-          label: 'Müşteri Adı / Unvan',
+          label: 'Müşteri adı veya galeri başlığı',
           required: true,
           admin: { width: '50%' },
         },
@@ -73,7 +94,6 @@ export const Testimonials: CollectionConfig = {
           name: 'location',
           type: 'text',
           label: 'İlçe / Şehir',
-          required: true,
           admin: { width: '50%', placeholder: 'Örn: Gölcük / Kocaeli' },
         },
       ],
@@ -81,21 +101,21 @@ export const Testimonials: CollectionConfig = {
     {
       name: 'productName',
       type: 'text',
-      label: 'Kurulan Sistem',
+      label: 'Sistem veya hizmet',
       required: true,
       admin: { placeholder: 'Örn: 5 Aşamalı Evsel RO Sistemi' },
     },
     {
       name: 'quote',
       type: 'textarea',
-      label: 'Müşteri Yorumu',
+      label: 'Yorum veya görsel açıklaması',
       required: true,
     },
     {
       name: 'poster',
       type: 'upload',
       relationTo: 'testimonial-photos',
-      label: 'Yorum fotoğrafı / video kapağı',
+      label: 'Fotoğraf veya video kapağı',
     },
     {
       name: 'captions',
@@ -116,14 +136,14 @@ export const Testimonials: CollectionConfig = {
           label: 'Puan (1–5)',
           min: 1,
           max: 5,
-          admin: { width: '33%' },
+          admin: { width: '33%', condition: (data) => data.kind !== 'field' },
         },
         {
           name: 'verified',
           type: 'checkbox',
           label: 'Doğrulanmış Kurulum',
           defaultValue: false,
-          admin: { width: '33%' },
+          admin: { width: '33%', condition: (data) => data.kind !== 'field' },
         },
         {
           name: 'order',

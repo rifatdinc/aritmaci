@@ -8,7 +8,7 @@ import { InstallationGallery, ProductComparison, UsageScenarios } from '@/compon
 import { HomeVideoSection } from '@/components/HomeVideoSection'
 import { ProductCatalog } from '@/components/ProductCatalog'
 import { ReferenceGrid } from '@/components/ReferenceGrid'
-import { TestimonialsSection } from '@/components/TestimonialsSection'
+import { ExperienceSection } from '@/components/ExperienceSection'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import {
@@ -18,7 +18,7 @@ import {
   getProducts,
   getReferences,
   getSiteSettings,
-  getTestimonials,
+  getExperienceEntries,
 } from '@/lib/cms'
 import { getSiteOrigin, siteDescription, siteTitle, socialMetadata } from '@/lib/seo'
 import { ArrowUpRight01Icon } from '@hugeicons/core-free-icons'
@@ -65,14 +65,17 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [settings, products, references, testimonials, faqs, video] = await Promise.all([
-    getSiteSettings(),
-    getProducts(),
-    getReferences(),
-    getTestimonials(),
-    getFaqs(),
-    getHomeVideo(),
-  ])
+  const [settings, products, references, testimonials, fieldMedia, faqs, video] = await Promise.all(
+    [
+      getSiteSettings(),
+      getProducts(),
+      getReferences(),
+      getExperienceEntries('review', 3),
+      getExperienceEntries('field', 3),
+      getFaqs(),
+      getHomeVideo(),
+    ],
+  )
   const homeProducts = products.slice(0, 4)
   const aboutHeading = settings.aboutHeading || 'Arıtman hakkında'
   const directory = references.filter(
@@ -246,7 +249,8 @@ export default async function HomePage() {
 
       <InstallationGallery references={references} />
 
-      <TestimonialsSection reviews={testimonials} preview />
+      <ExperienceSection entries={testimonials} kind="review" preview />
+      <ExperienceSection entries={fieldMedia} kind="field" preview />
 
       <section
         id="hakkimizda"

@@ -98,6 +98,33 @@ test.describe('Admin Panel', () => {
     }
   })
 
+  test('shows field gallery entries separately from customer reviews', async ({
+    page: visitor,
+  }) => {
+    const response = await page.request.post('/api/testimonials', {
+      data: {
+        kind: 'field',
+        author: 'Saha Galerisi Örneği',
+        productName: 'Su Arıtma',
+        quote: 'Montaj sırasında bağlantılar kontrol ediliyor.',
+        published: true,
+      },
+    })
+    expect(response.status()).toBe(201)
+    const { doc } = await response.json()
+
+    try {
+      await visitor.goto('/')
+      await visitor.getByRole('link', { name: 'Galerinin tamamını gör' }).click()
+      await expect(visitor).toHaveURL(/\/referanslar#saha-galerisi$/)
+      const gallery = visitor.getByRole('region', { name: 'Sahadan fotoğraf ve videolar' })
+      await expect(gallery.getByText(doc.author, { exact: true })).toBeVisible()
+      await expect(visitor.locator('#musteri-deneyimleri').getByText(doc.author)).toHaveCount(0)
+    } finally {
+      await page.request.delete(`/api/testimonials/${doc.id}`)
+    }
+  })
+
   test('can verify and confirm a customer visit', async () => {
     const response = await page.request.post('/api/appointments', {
       data: {

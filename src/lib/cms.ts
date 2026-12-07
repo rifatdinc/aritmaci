@@ -101,12 +101,16 @@ export async function getReferences(): Promise<ReferenceDoc[]> {
   return res.docs as unknown as ReferenceDoc[]
 }
 
-export async function getTestimonials(): Promise<Testimonial[]> {
+export async function getExperienceEntries(
+  kind: Testimonial['kind'],
+  limit?: number,
+): Promise<Testimonial[]> {
   const payload = await getPayload({ config })
   const res = await payload.find({
     collection: 'testimonials',
-    sort: 'order',
-    limit: 20,
+    where: { kind: { equals: kind } },
+    sort: ['order', 'id'],
+    ...(limit ? { limit } : { pagination: false }),
     depth: 1,
     overrideAccess: false,
   })
