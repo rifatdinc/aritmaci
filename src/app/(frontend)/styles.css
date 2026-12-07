@@ -1021,13 +1021,38 @@
   gap: 1rem;
 }
 .review-entry {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  gap: 0.65rem;
-  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--card);
+}
+#musteri-deneyimleri {
+  scroll-margin-block-start: 4rem;
+}
+.review-video,
+.review-photo {
+  display: block;
+  position: relative;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 4 / 3;
+  background: var(--muted);
+}
+.review-video {
+  object-fit: contain;
+  background: #18181b;
+}
+.review-photo img {
+  object-fit: cover;
+}
+.review-copy {
+  display: grid;
+  gap: 0.65rem;
+  padding: 1rem 1rem 0.75rem;
+  margin-block-end: auto;
 }
 .rating {
   display: flex;
@@ -1042,6 +1067,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 0.12rem 0.35rem;
+  padding: 0 1rem 1rem;
   font-size: 0.85rem;
 }
 .review-entry figcaption small {

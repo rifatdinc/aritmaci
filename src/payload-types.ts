@@ -70,6 +70,7 @@ export interface Config {
     products: Product;
     references: Reference;
     testimonials: Testimonial;
+    'testimonial-photos': TestimonialPhoto;
     faqs: Faq;
     'quote-requests': QuoteRequest;
     appointments: Appointment;
@@ -86,6 +87,7 @@ export interface Config {
     products: ProductsSelect<false> | ProductsSelect<true>;
     references: ReferencesSelect<false> | ReferencesSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
+    'testimonial-photos': TestimonialPhotosSelect<false> | TestimonialPhotosSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
     'quote-requests': QuoteRequestsSelect<false> | QuoteRequestsSelect<true>;
     appointments: AppointmentsSelect<false> | AppointmentsSelect<true>;
@@ -246,22 +248,58 @@ export interface Reference {
   createdAt: string;
 }
 /**
- * Ana sayfada ve referanslarda gösterilecek müşteri deneyimleri.
+ * Yazılı veya videolu müşteri deneyimlerini ana sayfada ve Referanslar’da yayınlayın.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "testimonials".
  */
 export interface Testimonial {
   id: number;
+  published?: boolean | null;
   author: string;
   location: string;
   productName: string;
   quote: string;
+  poster?: (number | null) | TestimonialPhoto;
+  /**
+   * Türkçe altyazının WEBVTT ile başlayan metnini buraya yapıştırın.
+   */
+  captions?: string | null;
   rating?: number | null;
   verified?: boolean | null;
   order?: number | null;
   updatedAt: string;
   createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * Yorum fotoğrafları ve video kapakları, bağlı yorum yayındayken görünür.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonial-photos".
+ */
+export interface TestimonialPhoto {
+  id: number;
+  alt: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * Müşterilerin en sık sorduğu sorular ve yanıtları.
@@ -525,15 +563,45 @@ export interface ReferencesSelect<T extends boolean = true> {
  * via the `definition` "testimonials_select".
  */
 export interface TestimonialsSelect<T extends boolean = true> {
+  published?: T;
   author?: T;
   location?: T;
   productName?: T;
   quote?: T;
+  poster?: T;
+  captions?: T;
   rating?: T;
   verified?: T;
   order?: T;
   updatedAt?: T;
   createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonial-photos_select".
+ */
+export interface TestimonialPhotosSelect<T extends boolean = true> {
+  alt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

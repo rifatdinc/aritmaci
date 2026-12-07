@@ -8,6 +8,7 @@ import { InstallationGallery, ProductComparison, UsageScenarios } from '@/compon
 import { HomeVideoSection } from '@/components/HomeVideoSection'
 import { ProductCatalog } from '@/components/ProductCatalog'
 import { ReferenceGrid } from '@/components/ReferenceGrid'
+import { TestimonialsSection } from '@/components/TestimonialsSection'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import {
@@ -20,7 +21,7 @@ import {
   getTestimonials,
 } from '@/lib/cms'
 import { getSiteOrigin, siteDescription, siteTitle, socialMetadata } from '@/lib/seo'
-import { ArrowUpRight01Icon, CheckmarkCircle02Icon, StarIcon } from '@hugeicons/core-free-icons'
+import { ArrowUpRight01Icon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
@@ -245,51 +246,7 @@ export default async function HomePage() {
 
       <InstallationGallery references={references} />
 
-      {testimonials.length > 0 && (
-        <section className="reviews-section page-section">
-          <div className="shell">
-            <div className="section-heading">
-              <h2>Müşterilerimiz ne diyor?</h2>
-            </div>
-            <div className="review-grid">
-              {testimonials.map((review) => (
-                <figure className="review-entry" key={review.id}>
-                  <div
-                    className="rating"
-                    role="img"
-                    aria-label={`5 üzerinden ${review.rating ?? 5} puan`}
-                  >
-                    {Array.from({ length: review.rating ?? 5 }, (_, index) => (
-                      <HugeiconsIcon
-                        key={index}
-                        icon={StarIcon}
-                        size={17}
-                        fill="currentColor"
-                        aria-hidden="true"
-                      />
-                    ))}
-                  </div>
-                  <blockquote>{review.quote}</blockquote>
-                  <figcaption>
-                    <strong>{review.author}</strong>
-                    {review.verified && (
-                      <HugeiconsIcon
-                        icon={CheckmarkCircle02Icon}
-                        size={16}
-                        aria-label="Doğrulanmış kurulum"
-                        role="img"
-                      />
-                    )}
-                    <small>
-                      {review.location} / {review.productName}
-                    </small>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      <TestimonialsSection reviews={testimonials} preview />
 
       <section
         id="hakkimizda"

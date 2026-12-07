@@ -1,6 +1,7 @@
 import { ReferenceGrid } from '@/components/ReferenceGrid'
+import { TestimonialsSection } from '@/components/TestimonialsSection'
 import { Button } from '@/components/ui/button'
-import { getReferences } from '@/lib/cms'
+import { getReferences, getTestimonials } from '@/lib/cms'
 import { ArrowUpRight01Icon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import type { Metadata } from 'next'
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 }
 
 export default async function ReferencesPage() {
-  const references = await getReferences()
+  const [references, reviews] = await Promise.all([getReferences(), getTestimonials()])
 
   return (
     <>
@@ -29,6 +30,7 @@ export default async function ReferencesPage() {
       </div>
       <section className="shell page-content" aria-label="Kurulumlar">
         <ReferenceGrid references={references} />
+        <TestimonialsSection reviews={reviews} />
         <div className="inline-cta">
           <div>
             <h2>Sizin için de bir sistem seçelim</h2>

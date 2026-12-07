@@ -36,17 +36,6 @@ export interface ReferenceDoc {
   order?: number | null
 }
 
-export interface TestimonialDoc {
-  id: number | string
-  author: string
-  location: string
-  productName: string
-  quote: string
-  rating?: number | null
-  verified?: boolean | null
-  order?: number | null
-}
-
 export interface FaqDoc {
   id: number | string
   question: string

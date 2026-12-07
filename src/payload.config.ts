@@ -14,6 +14,7 @@ import { Media } from './collections/Media'
 import { Products } from './collections/Products'
 import { QuoteRequests } from './collections/QuoteRequests'
 import { References } from './collections/References'
+import { TestimonialPhotos } from './collections/TestimonialPhotos'
 import { Testimonials } from './collections/Testimonials'
 import { Users } from './collections/Users'
 import { BookingSettings } from './globals/BookingSettings'
@@ -46,6 +47,7 @@ export default buildConfig({
     Products,
     References,
     Testimonials,
+    TestimonialPhotos,
     Faqs,
     QuoteRequests,
     Appointments,

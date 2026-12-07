@@ -414,49 +414,7 @@ async function seed() {
     console.log(`${referencesData.length} referans eklendi.`)
   }
 
-  // 6. Musteri Yorumlari
-  const existingTestimonials = await payload.find({ collection: 'testimonials', limit: 1 })
-  if (existingTestimonials.totalDocs === 0) {
-    const testimonialsData = [
-      {
-        author: 'Selim Karaca',
-        location: 'Gölcük / Kocaeli',
-        productName: 'Evsel 5 Aşamalı Kapalı Kasa RO Sistemi',
-        quote:
-          'Önce evimizdeki şebeke suyunun TDS ölçümünü yaptılar, sonra dolap içine tertemiz yerleştirdiler. Tezgâhı çizmeden paslanmaz musluğu taktılar; çayın ve içme suyunun tadı ilk günden belirgin biçimde hafifledi.',
-        rating: 5,
-        verified: true,
-        order: 1,
-      },
-      {
-        author: 'Merve Aydın',
-        location: 'Başiskele / Kocaeli',
-        productName: 'Reçineli Su Yumuşatma + Mutfak RO',
-        quote:
-          'Bölgedeki yoğun kireç yüzünden duş camları ve kombimiz sürekli sorun çıkarıyordu. Murat Bey yerinde keşif yapıp doğru kapasitede yumuşatma sistemi kurdu; servis gerektiğinde telefonlarına her zaman ulaşabiliyoruz.',
-        rating: 5,
-        verified: true,
-        order: 2,
-      },
-      {
-        author: 'Kerem Yılmaz (İşletme Sahibi)',
-        location: 'İzmit / Kocaeli',
-        productName: 'Kurumsal Kafe RO Sistemi',
-        quote:
-          'Kafemizdeki espresso makinesi ve çay kazanı için kurdurduk. Hem kireç bakımı masrafından kurtulduk hem de filtre değişim zamanı gelmeden kendileri arayıp randevu oluşturuyorlar.',
-        rating: 5,
-        verified: true,
-        order: 3,
-      },
-    ]
-
-    for (const t of testimonialsData) {
-      await payload.create({ collection: 'testimonials', data: t })
-    }
-    console.log(`${testimonialsData.length} müşteri yorumu eklendi.`)
-  }
-
-  // 7. SSS (Mevcut aritman.com.tr sorulari, yazim hatalari tamamen duzeltilmis)
+  // 6. SSS (Mevcut aritman.com.tr sorulari, yazim hatalari tamamen duzeltilmis)
   const existingFaqs = await payload.find({ collection: 'faqs', limit: 1 })
   if (existingFaqs.totalDocs === 0) {
     const faqsData = [

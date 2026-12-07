@@ -1,8 +1,8 @@
-import type { HomeVideo } from '@/payload-types'
+import type { HomeVideo, Testimonial } from '@/payload-types'
 import config from '@/payload.config'
 import { getPayload } from 'payload'
 import { cache } from 'react'
-import type { FaqDoc, ProductDoc, ReferenceDoc, SiteSettingsDoc, TestimonialDoc } from './types'
+import type { FaqDoc, ProductDoc, ReferenceDoc, SiteSettingsDoc } from './types'
 
 export * from './types'
 
@@ -101,15 +101,16 @@ export async function getReferences(): Promise<ReferenceDoc[]> {
   return res.docs as unknown as ReferenceDoc[]
 }
 
-export async function getTestimonials(): Promise<TestimonialDoc[]> {
+export async function getTestimonials(): Promise<Testimonial[]> {
   const payload = await getPayload({ config })
   const res = await payload.find({
     collection: 'testimonials',
     sort: 'order',
     limit: 20,
-    depth: 0,
+    depth: 1,
+    overrideAccess: false,
   })
-  return res.docs as unknown as TestimonialDoc[]
+  return res.docs
 }
 
 export async function getFaqs(): Promise<FaqDoc[]> {
