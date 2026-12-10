@@ -1,0 +1,196 @@
+'use client'
+
+import { Button } from '@/components/ui/button'
+import { usePathname } from 'next/navigation'
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
+
+export type AnalyticsConfig = { origin: string; measurementId: string }
+type Choice = 'granted' | 'denied'
+type AnalyticsWindow = Window & { dataLayer?: IArguments[] }
+
+const preferenceKey = 'aritman.analytics-consent.v1'
+const choiceChanged = 'aritman:analytics-consent'
+const publicPaths = new Set(['/', '/urunler', '/referanslar', '/iletisim'])
+const deniedConsent = {
+  analytics_storage: 'denied',
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+}
+
+let temporaryChoice: Choice | null = null
+
+function readChoice(): Choice | null {
+  if (temporaryChoice) return temporaryChoice
+  try {
+    const stored = localStorage.getItem(preferenceKey)
+    return stored === 'granted' || stored === 'denied' ? stored : null
+  } catch {
+    return null
+  }
+}
+
+function subscribe(listener: () => void) {
+  function handleStorage(event: StorageEvent) {
+    if (event.key === preferenceKey || event.key === null) listener()
+  }
+
+  window.addEventListener(choiceChanged, listener)
+  window.addEventListener('storage', handleStorage)
+  return () => {
+    window.removeEventListener(choiceChanged, listener)
+    window.removeEventListener('storage', handleStorage)
+  }
+}
+
+function writeChoice(choice: Choice) {
+  try {
+    localStorage.setItem(preferenceKey, choice)
+    temporaryChoice = null
+  } catch {
+    temporaryChoice = choice
+  }
+  window.dispatchEvent(new Event(choiceChanged))
+}
+
+function gtag(..._command: unknown[]) {
+  const browser = window as AnalyticsWindow
+  const dataLayer = (browser.dataLayer ??= [])
+  // The Google tag snippet queues commands as arguments objects.
+  // eslint-disable-next-line prefer-rest-params
+  dataLayer.push(arguments)
+}
+
+function setAnalyticsDisabled(measurementId: string, disabled: boolean) {
+  Reflect.set(window, `ga-disable-${measurementId}`, disabled)
+}
+
+function stopAnalytics(measurementId: string) {
+  setAnalyticsDisabled(measurementId, true)
+
+  for (const name of ['_ga', `_ga_${measurementId.slice(2)}`]) {
+    const expired = `${name}=; Max-Age=0; Path=/`
+    document.cookie = expired
+    document.cookie = `${expired}; Domain=${window.location.hostname}`
+  }
+}
+
+function isPublicPage(pathname: string) {
+  return publicPaths.has(pathname) || /^\/urunler\/[a-z0-9-]+$/.test(pathname)
+}
+
+export function AnalyticsConsent({ origin, measurementId }: AnalyticsConfig) {
+  const choice = useSyncExternalStore(
+    subscribe,
+    () => (window.location.origin === origin ? readChoice() : undefined),
+    () => undefined,
+  )
+  const [settingsOpen, setSettingsOpen] = useState<boolean | null>(null)
+  const pathname = usePathname()
+  const panelId = useId()
+  const lastPath = useRef<string | null>(null)
+  const started = useRef(false)
+
+  useEffect(() => {
+    if (choice !== 'granted') {
+      if (started.current) stopAnalytics(measurementId)
+      lastPath.current = null
+      return
+    }
+
+    const track = isPublicPage(pathname)
+    setAnalyticsDisabled(measurementId, !track)
+    if (!track) {
+      lastPath.current = null
+      return
+    }
+    if (lastPath.current === pathname) return
+
+    const page = {
+      page_location: `${origin}${pathname}`,
+      page_referrer: lastPath.current
+        ? `${origin}${lastPath.current}`
+        : (URL.parse(document.referrer)?.origin ?? ''),
+      page_title: document.title,
+    }
+    lastPath.current = pathname
+
+    gtag('set', page)
+    if (!started.current) {
+      gtag('consent', 'default', deniedConsent)
+      gtag('consent', 'update', { analytics_storage: 'granted' })
+      gtag('js', new Date())
+      gtag('config', measurementId, {
+        send_page_view: false,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+        cookie_domain: window.location.hostname,
+        cookie_expires: 60 * 60 * 24 * 180,
+      })
+      const script = document.createElement('script')
+      script.async = true
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`
+      document.head.append(script)
+      started.current = true
+    }
+
+    gtag('event', 'page_view', { ...page, send_to: measurementId })
+  }, [choice, measurementId, origin, pathname])
+
+  if (choice === undefined) return null
+
+  const showPanel = settingsOpen ?? choice === null
+
+  function choose(value: Choice) {
+    if (value === 'denied') setAnalyticsDisabled(measurementId, true)
+    writeChoice(value)
+    setSettingsOpen(false)
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        className="cursor-pointer hover:text-foreground hover:underline hover:underline-offset-2"
+        aria-expanded={showPanel}
+        aria-controls={showPanel ? panelId : undefined}
+        onClick={() => setSettingsOpen(!showPanel)}
+      >
+        Çerez tercihleri
+      </button>
+      {showPanel && (
+        <section
+          id={panelId}
+          aria-labelledby={`${panelId}-heading`}
+          className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 ml-auto max-h-[calc(100dvh-1.5rem)] max-w-sm overflow-auto rounded-xl border bg-background p-3.5 text-sm text-foreground shadow-lg sm:inset-x-6 sm:bottom-6 sm:p-4"
+        >
+          <h2 id={`${panelId}-heading`} className="font-semibold">
+            Analitik çerezler
+          </h2>
+          <p className="mt-1 text-muted-foreground">
+            Sayfa ziyaretlerini ölçmek için Google Analytics kullanıyoruz. Tercihini istediğin zaman
+            değiştirebilirsin.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              className="flex-1"
+              onClick={() => choose('denied')}
+            >
+              Reddet
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              className="flex-1"
+              onClick={() => choose('granted')}
+            >
+              Kabul et
+            </Button>
+          </div>
+        </section>
+      )}
+    </>
+  )
+}

@@ -11,6 +11,7 @@ import path from 'node:path'
 
 const baseURL = 'http://localhost:3107'
 process.env.SITE_URL = baseURL
+process.env.GA_MEASUREMENT_ID = 'G-ARITMANE2E'
 if (!process.env.ARITMAN_E2E_DB_DIR) {
   const directory = mkdtempSync(path.join(tmpdir(), 'aritman-e2e-'))
   process.env.ARITMAN_E2E_DB_DIR = directory

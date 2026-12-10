@@ -1,3 +1,4 @@
+import { AnalyticsConsent, type AnalyticsConfig } from '@/components/AnalyticsConsent'
 import { Brand } from '@/components/Brand'
 import { buildWhatsappUrl, type SiteSettingsDoc } from '@/lib/types'
 import Link from 'next/link'
@@ -17,7 +18,13 @@ const tools = [
   ['Sık sorulan sorular', '/#sss'],
 ]
 
-export function SiteFooter({ settings }: { settings: SiteSettingsDoc }) {
+export function SiteFooter({
+  settings,
+  analytics,
+}: {
+  settings: SiteSettingsDoc
+  analytics?: AnalyticsConfig
+}) {
   const telHref = `tel:${settings.phoneDisplay.replace(/\s+/g, '')}`
   const waHref = buildWhatsappUrl(
     settings.whatsappNumber,
@@ -68,7 +75,10 @@ export function SiteFooter({ settings }: { settings: SiteSettingsDoc }) {
           <span>
             © {new Date().getFullYear()} {settings.companyName}
           </span>
-          <Link href="/admin">Yönetim paneli</Link>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            {analytics && <AnalyticsConsent {...analytics} />}
+            <Link href="/admin">Yönetim paneli</Link>
+          </div>
         </div>
       </div>
     </footer>
