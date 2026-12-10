@@ -8,7 +8,7 @@ export function getSiteOrigin() {
   // Read at runtime so the same standalone build can be used on different hosts.
   const env = process.env
   const fallback =
-    env.NODE_ENV === 'production' ? 'https://aritman.dincnet.com' : 'http://localhost:3000'
+    env.NODE_ENV === 'production' ? 'https://www.aritman.com.tr' : 'http://localhost:3000'
   const configured = env.SITE_URL?.trim() || env.NEXT_PUBLIC_SITE_URL?.trim() || fallback
   const url = URL.parse(configured)
 

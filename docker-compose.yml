@@ -11,7 +11,7 @@ services:
       NODE_ENV: production
       DATABASE_URL: file:/app/data/aritman.db
       PAYLOAD_SECRET: ${PAYLOAD_SECRET:?PAYLOAD_SECRET tanimlanmali}
-      SITE_URL: ${SITE_URL:-${NEXT_PUBLIC_SITE_URL:-https://aritman.dincnet.com}}
+      SITE_URL: ${SITE_URL:-${NEXT_PUBLIC_SITE_URL:-https://www.aritman.com.tr}}
     volumes:
       - ./data:/app/data
       - ./media:/app/media

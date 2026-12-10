@@ -46,7 +46,7 @@ Site [localhost:3000](http://localhost:3000), yönetim paneli [localhost:3000/ad
    docker compose up -d --build
    ```
 
-3. `SITE_URL` değerini yayındaki HTTPS adresine ayarlayın. Canonical etiketleri, paylaşım önizlemeleri ve site haritası bu adresi kullanır. Mevcut Dokploy yayını için adres `https://aritman.dincnet.com`. HTTPS ters vekil sunucusunu yerel 3000 portuna yönlendirin. `/admin` üzerinden iletişim bilgilerini, hizmet bölgesini, çalışma saatlerini, ürünleri ve randevu takvimini doğrulayın. Docker, veritabanı ile yüklenen medyayı bağlı klasörlerde saklar. SQLite dosyasını tek uygulama örneği kullanır.
+3. `SITE_URL` değerini yayındaki HTTPS adresine ayarlayın. Canonical etiketleri, paylaşım önizlemeleri ve site haritası bu adresi kullanır. Mevcut Dokploy yayını için adres `https://www.aritman.com.tr`. HTTPS ters vekil sunucusunu yerel 3000 portuna yönlendirin. `/admin` üzerinden iletişim bilgilerini, hizmet bölgesini, çalışma saatlerini, ürünleri ve randevu takvimini doğrulayın. Docker, veritabanı ile yüklenen medyayı bağlı klasörlerde saklar. SQLite dosyasını tek uygulama örneği kullanır.
 
 Docker dışı yerel üretim doğrulaması için `pnpm build && pnpm start` çalıştırın.
 
