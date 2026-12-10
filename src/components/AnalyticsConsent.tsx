@@ -68,10 +68,13 @@ function setAnalyticsDisabled(measurementId: string, disabled: boolean) {
 function stopAnalytics(measurementId: string) {
   setAnalyticsDisabled(measurementId, true)
 
+  const hostname = window.location.hostname
   for (const name of ['_ga', `_ga_${measurementId.slice(2)}`]) {
     const expired = `${name}=; Max-Age=0; Path=/`
     document.cookie = expired
-    document.cookie = `${expired}; Domain=${window.location.hostname}`
+    document.cookie = `${expired}; Domain=${hostname}`
+    // Also clear cookies issued on the apex before host-only storage took effect.
+    if (hostname === 'www.aritman.com.tr') document.cookie = `${expired}; Domain=aritman.com.tr`
   }
 }
 
@@ -93,7 +96,7 @@ export function AnalyticsConsent({ origin, measurementId }: AnalyticsConfig) {
 
   useEffect(() => {
     if (choice !== 'granted') {
-      if (started.current) stopAnalytics(measurementId)
+      if (choice === 'denied' || started.current) stopAnalytics(measurementId)
       lastPath.current = null
       return
     }
@@ -115,17 +118,18 @@ export function AnalyticsConsent({ origin, measurementId }: AnalyticsConfig) {
     }
     lastPath.current = pathname
 
-    gtag('set', page)
     if (!started.current) {
       gtag('consent', 'default', deniedConsent)
       gtag('consent', 'update', { analytics_storage: 'granted' })
+      gtag('set', { cookie_domain: 'none', cookie_expires: 60 * 60 * 24 * 180 })
+    }
+    gtag('set', page)
+    if (!started.current) {
       gtag('js', new Date())
       gtag('config', measurementId, {
         send_page_view: false,
         allow_google_signals: false,
         allow_ad_personalization_signals: false,
-        cookie_domain: window.location.hostname,
-        cookie_expires: 60 * 60 * 24 * 180,
       })
       const script = document.createElement('script')
       script.async = true
