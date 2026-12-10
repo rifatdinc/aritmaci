@@ -1,5 +1,26 @@
 import { expect, test } from '@playwright/test'
 
+test('keeps the cookie banner anchored to the bottom on desktop and mobile', async ({ page }) => {
+  await page.goto('/')
+  const panel = page.getByRole('region', { name: 'Analitik çerezler' })
+  const reject = panel.getByRole('button', { name: 'Reddet' })
+  const accept = panel.getByRole('button', { name: 'Kabul et' })
+
+  for (const viewport of [
+    { width: 1440, height: 900 },
+    { width: 320, height: 720 },
+  ]) {
+    await page.setViewportSize(viewport)
+    await expect(panel).toBeInViewport({ ratio: 1 })
+    const bounds = await panel.boundingBox()
+    const contentWidth = await page.evaluate(() => document.documentElement.clientWidth)
+    expect(bounds).toMatchObject({ x: 0, width: contentWidth })
+    expect(bounds!.y + bounds!.height).toBe(viewport.height)
+    await expect(reject).toBeInViewport({ ratio: 1 })
+    await expect(accept).toBeInViewport({ ratio: 1 })
+  }
+})
+
 test('loads analytics only after consent and stops tracking when consent is withdrawn', async ({
   page,
   baseURL,
@@ -30,7 +51,12 @@ test('loads analytics only after consent and stops tracking when consent is with
   await expect(tag).toHaveCount(0)
 
   await preferences.click()
-  await panel.getByRole('button', { name: 'Kabul et' }).click()
+  await page.keyboard.press('Tab')
+  await expect(panel.getByRole('button', { name: 'Reddet' })).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(panel.getByRole('button', { name: 'Kabul et' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(preferences).toBeFocused()
   await expect(tag).toHaveCount(1)
   await expect.poll(pageLocations).toEqual([`${baseURL}/`])
   await page

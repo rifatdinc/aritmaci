@@ -91,6 +91,7 @@ export function AnalyticsConsent({ origin, measurementId }: AnalyticsConfig) {
   const [settingsOpen, setSettingsOpen] = useState<boolean | null>(null)
   const pathname = usePathname()
   const panelId = useId()
+  const preferencesButton = useRef<HTMLButtonElement>(null)
   const lastPath = useRef<string | null>(null)
   const started = useRef(false)
 
@@ -149,11 +150,13 @@ export function AnalyticsConsent({ origin, measurementId }: AnalyticsConfig) {
     if (value === 'denied') setAnalyticsDisabled(measurementId, true)
     writeChoice(value)
     setSettingsOpen(false)
+    if (settingsOpen) preferencesButton.current?.focus({ preventScroll: true })
   }
 
   return (
     <>
       <button
+        ref={preferencesButton}
         type="button"
         className="cursor-pointer hover:text-foreground hover:underline hover:underline-offset-2"
         aria-expanded={showPanel}
@@ -166,32 +169,35 @@ export function AnalyticsConsent({ origin, measurementId }: AnalyticsConfig) {
         <section
           id={panelId}
           aria-labelledby={`${panelId}-heading`}
-          className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 ml-auto max-h-[calc(100dvh-1.5rem)] max-w-sm overflow-auto rounded-xl border bg-background p-3.5 text-sm text-foreground shadow-lg sm:inset-x-6 sm:bottom-6 sm:p-4"
+          className="analytics-consent-banner fixed inset-x-0 bottom-0 z-40 max-h-[50dvh] overflow-y-auto border-t bg-background pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-sm text-foreground shadow-[0_-4px_24px_#0000000d]"
         >
-          <h2 id={`${panelId}-heading`} className="font-semibold">
-            Analitik çerezler
-          </h2>
-          <p className="mt-1 text-muted-foreground">
-            Sayfa ziyaretlerini ölçmek için Google Analytics kullanıyoruz. Tercihini istediğin zaman
-            değiştirebilirsin.
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              className="flex-1"
-              onClick={() => choose('denied')}
-            >
-              Reddet
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              className="flex-1"
-              onClick={() => choose('granted')}
-            >
-              Kabul et
-            </Button>
+          <div className="shell flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+            <div>
+              <h2 id={`${panelId}-heading`} className="text-sm/5 font-semibold tracking-normal">
+                Analitik çerezler
+              </h2>
+              <p className="mt-0.5 text-sm/5 text-muted-foreground">
+                İzin verirsen Google Analytics ile site kullanımını ölçeriz.
+              </p>
+            </div>
+            <div className="grid shrink-0 grid-cols-2 gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                className="min-h-11 px-5"
+                onClick={() => choose('denied')}
+              >
+                Reddet
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                className="min-h-11 px-5"
+                onClick={() => choose('granted')}
+              >
+                Kabul et
+              </Button>
+            </div>
           </div>
         </section>
       )}

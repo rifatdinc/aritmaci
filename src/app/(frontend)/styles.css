@@ -1396,6 +1396,16 @@
   font-size: 0.75rem;
 }
 
+.site-footer:has(.analytics-consent-banner) {
+  padding-block-end: calc(8rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 40rem) {
+  .site-footer:has(.analytics-consent-banner) {
+    padding-block-end: calc(5rem + env(safe-area-inset-bottom));
+  }
+}
+
 @media (max-width: 56rem) {
   .site-nav {
     display: none;
