@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { usePathname } from 'next/navigation'
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
 
-export type AnalyticsConfig = { origin: string; measurementId: string }
+export type AnalyticsConfig = { origin: string; fallbackOrigin?: string; measurementId: string }
 type Choice = 'granted' | 'denied'
 type AnalyticsWindow = Window & { dataLayer?: IArguments[] }
 
@@ -82,10 +82,13 @@ function isPublicPage(pathname: string) {
   return publicPaths.has(pathname) || /^\/urunler\/[a-z0-9-]+$/.test(pathname)
 }
 
-export function AnalyticsConsent({ origin, measurementId }: AnalyticsConfig) {
+export function AnalyticsConsent({ origin, fallbackOrigin, measurementId }: AnalyticsConfig) {
   const choice = useSyncExternalStore(
     subscribe,
-    () => (window.location.origin === origin ? readChoice() : undefined),
+    () => {
+      const currentOrigin = window.location.origin
+      return currentOrigin === origin || currentOrigin === fallbackOrigin ? readChoice() : undefined
+    },
     () => undefined,
   )
   const [settingsOpen, setSettingsOpen] = useState<boolean | null>(null)

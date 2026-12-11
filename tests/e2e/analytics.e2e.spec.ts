@@ -21,6 +21,34 @@ test('keeps the cookie banner anchored to the bottom on desktop and mobile', asy
   }
 })
 
+test('asks for consent on the fallback host and reports the canonical page URL', async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  const panel = page.getByRole('region', { name: 'Analitik çerezler' })
+  const tag = page.locator('script[src*="googletagmanager.com/gtag/js"]')
+  await context.route('https://www.googletagmanager.com/gtag/js?*', (route) =>
+    route.fulfill({ contentType: 'application/javascript', body: '' }),
+  )
+
+  await page.goto(`${process.env.GA_FALLBACK_ORIGIN}/?source=fallback`)
+  await expect(panel).toBeInViewport({ ratio: 1 })
+  await expect(tag).toHaveCount(0)
+  await panel.getByRole('button', { name: 'Kabul et' }).click()
+  await expect(tag).toHaveCount(1)
+  const loggedUrl = await page.evaluate(() => {
+    const dataLayer = (window as Window & { dataLayer?: IArguments[] }).dataLayer
+    return dataLayer?.find((command) => command[0] === 'event' && command[1] === 'page_view')?.[2]
+      .page_location
+  })
+  expect(loggedUrl).toBe(`${baseURL}/`)
+
+  await page.goto(`${baseURL}/`)
+  await expect(panel).toBeVisible()
+  await expect(tag).toHaveCount(0)
+})
+
 test('loads analytics only after consent and stops tracking when consent is withdrawn', async ({
   page,
   baseURL,

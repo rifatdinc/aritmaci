@@ -21,9 +21,12 @@ export const dynamic = 'force-dynamic'
 export default async function FrontendLayout({ children }: { children: ReactNode }) {
   const settings = await getSiteSettings()
   const origin = getSiteOrigin()
+  const isAritmanProduction = origin === 'https://www.aritman.com.tr'
   const measurementId =
-    process.env.GA_MEASUREMENT_ID?.trim() ||
-    (origin === 'https://www.aritman.com.tr' ? 'G-LRP4KX3333' : '')
+    process.env.GA_MEASUREMENT_ID?.trim() || (isAritmanProduction ? 'G-LRP4KX3333' : '')
+  const fallbackOrigin =
+    process.env.GA_FALLBACK_ORIGIN?.trim() ||
+    (isAritmanProduction ? 'https://aritman.dincnet.com' : undefined)
 
   return (
     <html lang="tr">
@@ -37,7 +40,11 @@ export default async function FrontendLayout({ children }: { children: ReactNode
         </main>
         <SiteFooter
           settings={settings}
-          analytics={/^G-[A-Z0-9]+$/.test(measurementId) ? { origin, measurementId } : undefined}
+          analytics={
+            /^G-[A-Z0-9]+$/.test(measurementId)
+              ? { origin, fallbackOrigin, measurementId }
+              : undefined
+          }
         />
       </body>
     </html>
