@@ -1,6 +1,7 @@
+import { BookingWhatsappLink } from '@/components/BookingWhatsappLink'
 import { Button } from '@/components/ui/button'
 import type { SiteSettingsDoc } from '@/lib/types'
-import { Location01Icon } from '@hugeicons/core-free-icons'
+import { Location01Icon, WhatsappIcon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -29,7 +30,10 @@ export function HeroSection({
           {settings.heroSubtitle && <p className="hero-description">{settings.heroSubtitle}</p>}
           <div className="action-row">
             <Button size="lg" className="px-4" asChild>
-              <Link href="/randevu">Ücretsiz keşif randevusu</Link>
+              <BookingWhatsappLink whatsappNumber={settings.whatsappNumber} service="kesif">
+                <HugeiconsIcon icon={WhatsappIcon} aria-hidden="true" />
+                Ücretsiz keşif randevusu
+              </BookingWhatsappLink>
             </Button>
             <Button variant="outline" size="lg" className="px-4" asChild>
               <Link href="/urunler">Cihazları incele</Link>

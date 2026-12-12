@@ -223,7 +223,7 @@ export default async function HomePage() {
               </Link>
             </Button>
           </div>
-          <FilterCalculator />
+          <FilterCalculator whatsappNumber={settings.whatsappNumber} />
         </div>
       </section>
 

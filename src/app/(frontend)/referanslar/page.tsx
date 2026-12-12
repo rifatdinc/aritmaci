@@ -1,8 +1,9 @@
+import { BookingWhatsappLink } from '@/components/BookingWhatsappLink'
 import { ReferenceGrid } from '@/components/ReferenceGrid'
 import { ExperienceSection } from '@/components/ExperienceSection'
 import { Button } from '@/components/ui/button'
-import { getExperienceEntries, getReferences } from '@/lib/cms'
-import { ArrowUpRight01Icon } from '@hugeicons/core-free-icons'
+import { getExperienceEntries, getReferences, getSiteSettings } from '@/lib/cms'
+import { WhatsappIcon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -15,10 +16,11 @@ export const metadata: Metadata = {
 }
 
 export default async function ReferencesPage() {
-  const [references, reviews, fieldMedia] = await Promise.all([
+  const [references, reviews, fieldMedia, settings] = await Promise.all([
     getReferences(),
     getExperienceEntries('review'),
     getExperienceEntries('field'),
+    getSiteSettings(),
   ])
 
   return (
@@ -56,10 +58,9 @@ export default async function ReferencesPage() {
             <p>Şebeke suyunuzu yerinde ölçüp ihtiyacınıza uygun kapasiteyi önerelim.</p>
           </div>
           <Button asChild>
-            <Link href="/randevu">
-              Ücretsiz keşif{' '}
-              <HugeiconsIcon icon={ArrowUpRight01Icon} size={18} aria-hidden="true" />
-            </Link>
+            <BookingWhatsappLink whatsappNumber={settings.whatsappNumber} service="kesif">
+              Ücretsiz keşif <HugeiconsIcon icon={WhatsappIcon} size={18} aria-hidden="true" />
+            </BookingWhatsappLink>
           </Button>
         </div>
       </section>

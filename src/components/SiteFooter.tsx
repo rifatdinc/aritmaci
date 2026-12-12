@@ -1,4 +1,5 @@
 import { AnalyticsConsent, type AnalyticsConfig } from '@/components/AnalyticsConsent'
+import { BookingWhatsappLink } from '@/components/BookingWhatsappLink'
 import { Brand } from '@/components/Brand'
 import { buildWhatsappUrl, type SiteSettingsDoc } from '@/lib/types'
 import Link from 'next/link'
@@ -11,7 +12,7 @@ const links = [
 ]
 
 const tools = [
-  ['Randevu al', '/randevu'],
+  ['Online randevu formu', '/randevu'],
   ['Randevumu sorgula', '/randevu/sorgula'],
   ['Cihaz seçim rehberi', '/#cihaz-secimi'],
   ['Filtre bakım hesabı', '/#filtre-bakim'],
@@ -52,6 +53,11 @@ export function SiteFooter({
           <nav aria-label="Yardım">
             <h2>Yardım</h2>
             <ul>
+              <li>
+                <BookingWhatsappLink whatsappNumber={settings.whatsappNumber}>
+                  WhatsApp’tan randevu al
+                </BookingWhatsappLink>
+              </li>
               {tools.map(([label, href]) => (
                 <li key={href}>
                   <Link href={href}>{label}</Link>

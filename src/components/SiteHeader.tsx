@@ -1,6 +1,7 @@
 'use client'
 
 import { Brand } from '@/components/Brand'
+import { BookingWhatsappLink } from '@/components/BookingWhatsappLink'
 import { Button } from '@/components/ui/button'
 import {
   Sheet,
@@ -12,7 +13,7 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet'
 import type { SiteSettingsDoc } from '@/lib/types'
-import { Call02Icon, Menu01Icon } from '@hugeicons/core-free-icons'
+import { Call02Icon, Menu01Icon, WhatsappIcon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -57,9 +58,10 @@ export function SiteHeader({ settings }: { settings: SiteSettingsDoc }) {
         <Navigation pathname={pathname} />
         <div className="header-actions">
           <Button className="px-3.5" asChild>
-            <Link href="/randevu" aria-current={pathname === '/randevu' ? 'page' : undefined}>
+            <BookingWhatsappLink whatsappNumber={settings.whatsappNumber}>
+              <HugeiconsIcon icon={WhatsappIcon} aria-hidden="true" />
               Randevu al
-            </Link>
+            </BookingWhatsappLink>
           </Button>
           <div className="mobile-menu">
             <Sheet>

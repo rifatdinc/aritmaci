@@ -1,12 +1,13 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
+import { BookingWhatsappLink } from '@/components/BookingWhatsappLink'
 import { Input } from '@/components/ui/input'
 import { Field, FieldLabel, FieldLegend, FieldSet } from '@/components/ui/field'
 import { Card } from '@/components/ui/card'
 import { FluidChoiceGroup } from '@/components/FluidChoiceGroup'
-import { CalendarDays } from 'lucide-react'
-import Link from 'next/link'
+import { WhatsappIcon } from '@hugeicons/core-free-icons'
+import { HugeiconsIcon } from '@hugeicons/react'
 import { useState } from 'react'
 
 const dayInMs = 86_400_000
@@ -50,7 +51,7 @@ function calculateMaintenance(value: string, months: number) {
   return { date: dateFormat.format(next), days, percent, status }
 }
 
-export function FilterCalculator() {
+export function FilterCalculator({ whatsappNumber }: { whatsappNumber: string }) {
   const [lastDate, setLastDate] = useState('')
   const [months, setMonths] = useState(6)
   const result = calculateMaintenance(lastDate, months)
@@ -105,9 +106,9 @@ export function FilterCalculator() {
           )}
         </div>
         <Button asChild>
-          <Link href="/randevu?hizmet=bakim">
-            <CalendarDays size={18} aria-hidden="true" /> Bakım randevusu al
-          </Link>
+          <BookingWhatsappLink whatsappNumber={whatsappNumber} service="bakim">
+            <HugeiconsIcon icon={WhatsappIcon} aria-hidden="true" /> Bakım randevusu al
+          </BookingWhatsappLink>
         </Button>
       </div>
     </Card>

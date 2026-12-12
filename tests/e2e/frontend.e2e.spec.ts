@@ -5,10 +5,6 @@ test('opens the Aritman homepage and reaches the product catalog', async ({ page
 
   await expect(page).toHaveTitle('Aritman | Su Arıtma Sistemleri')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Ücretsiz keşif randevusu' })).toHaveAttribute(
-    'href',
-    '/randevu',
-  )
 
   await page
     .getByRole('navigation', { name: 'Ana menü' })
@@ -16,6 +12,26 @@ test('opens the Aritman homepage and reaches the product catalog', async ({ page
     .click()
   await expect(page).toHaveURL(/\/urunler$/)
   await expect(page.getByRole('heading', { level: 1, name: 'Su arıtma cihazları' })).toBeVisible()
+})
+
+test('opens the WhatsApp appointment handoff and keeps the web form accessible', async ({
+  page,
+}) => {
+  await page.goto('/')
+  for (const [name, message] of [
+    [/^Randevu al \(WhatsApp/, 'Merhaba, randevu almak istiyorum.'],
+    [/^Ücretsiz keşif randevusu \(WhatsApp/, 'Merhaba, ücretsiz keşif randevusu almak istiyorum.'],
+    [/^Bakım randevusu al \(WhatsApp/, 'Merhaba, filtre bakımı için randevu almak istiyorum.'],
+  ] as const) {
+    const link = page.getByRole('link', { name })
+    await expect(link).toHaveAttribute(
+      'href',
+      `https://wa.me/905365547180?text=${encodeURIComponent(message)}`,
+    )
+    await expect(link).toHaveAttribute('target', '_blank')
+  }
+  await page.getByRole('link', { name: 'Online randevu formu', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Servis randevusu' })).toBeVisible()
 })
 
 test('keeps the sticky navigation above the linked section', async ({ page }) => {

@@ -1,3 +1,4 @@
+import { BookingWhatsappLink } from '@/components/BookingWhatsappLink'
 import { QuoteForm } from '@/components/QuoteForm'
 import { Button } from '@/components/ui/button'
 import {
@@ -9,12 +10,7 @@ import {
   PRODUCT_IMAGES,
 } from '@/lib/cms'
 import { productPath, socialMetadata } from '@/lib/seo'
-import {
-  ArrowLeft01Icon,
-  ArrowUpRight01Icon,
-  Tick02Icon,
-  WhatsappIcon,
-} from '@hugeicons/core-free-icons'
+import { ArrowLeft01Icon, Tick02Icon, WhatsappIcon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Badge } from '@/components/ui/badge'
 import type { Metadata } from 'next'
@@ -106,12 +102,15 @@ export default async function ProductDetailPage({ params }: Props) {
                 </a>
               </Button>
               <Button asChild>
-                <Link href={product.category === 'filtre' ? '/randevu?hizmet=bakim' : '/randevu'}>
+                <BookingWhatsappLink
+                  whatsappNumber={settings.whatsappNumber}
+                  service={product.category === 'filtre' ? 'bakim' : 'kesif'}
+                >
                   {product.category === 'filtre'
                     ? 'Bakım randevusu al'
                     : 'Ücretsiz keşif randevusu'}
-                  <HugeiconsIcon icon={ArrowUpRight01Icon} aria-hidden="true" />
-                </Link>
+                  <HugeiconsIcon icon={WhatsappIcon} aria-hidden="true" />
+                </BookingWhatsappLink>
               </Button>
             </div>
           </section>
