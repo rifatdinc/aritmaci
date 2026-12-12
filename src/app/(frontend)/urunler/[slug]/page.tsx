@@ -1,4 +1,4 @@
-import { BookingWhatsappLink } from '@/components/BookingWhatsappLink'
+import { WhatsappInfoLink } from '@/components/WhatsappInfoLink'
 import { QuoteForm } from '@/components/QuoteForm'
 import { Button } from '@/components/ui/button'
 import {
@@ -50,7 +50,7 @@ export default async function ProductDetailPage({ params }: Props) {
   const media = typeof product.image === 'object' ? product.image : null
   const waHref = buildWhatsappUrl(
     settings.whatsappNumber,
-    `Merhaba, "${product.title}" için fiyat ve ücretsiz keşif randevusu almak istiyorum.`,
+    `Merhaba, "${product.title}" için fiyat bilgisi almak istiyorum.`,
   )
   const specs = [
     ['Kapasite', product.capacity],
@@ -102,15 +102,15 @@ export default async function ProductDetailPage({ params }: Props) {
                 </a>
               </Button>
               <Button asChild>
-                <BookingWhatsappLink
+                <WhatsappInfoLink
                   whatsappNumber={settings.whatsappNumber}
                   service={product.category === 'filtre' ? 'bakim' : 'kesif'}
                 >
                   {product.category === 'filtre'
-                    ? 'Bakım randevusu al'
-                    : 'Ücretsiz keşif randevusu'}
+                    ? 'Bakım hakkında bilgi al'
+                    : 'Keşif hakkında bilgi al'}
                   <HugeiconsIcon icon={WhatsappIcon} aria-hidden="true" />
-                </BookingWhatsappLink>
+                </WhatsappInfoLink>
               </Button>
             </div>
           </section>

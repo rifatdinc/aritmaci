@@ -2,8 +2,8 @@ import { buildWhatsappUrl } from '@/lib/types'
 import type { ComponentProps } from 'react'
 
 const messages = {
-  kesif: 'Merhaba, ücretsiz keşif randevusu almak istiyorum.',
-  bakim: 'Merhaba, filtre bakımı için randevu almak istiyorum.',
+  kesif: 'Merhaba, ücretsiz keşif hizmetiniz hakkında bilgi almak istiyorum.',
+  bakim: 'Merhaba, filtre bakımı hakkında bilgi almak istiyorum.',
 }
 
 type Props = Omit<ComponentProps<'a'>, 'href' | 'target' | 'rel'> & {
@@ -11,8 +11,10 @@ type Props = Omit<ComponentProps<'a'>, 'href' | 'target' | 'rel'> & {
   service?: keyof typeof messages
 }
 
-export function BookingWhatsappLink({ whatsappNumber, service, children, ...props }: Props) {
-  const text = service ? messages[service] : 'Merhaba, randevu almak istiyorum.'
+export function WhatsappInfoLink({ whatsappNumber, service, children, ...props }: Props) {
+  const text = service
+    ? messages[service]
+    : 'Merhaba, su arıtma sistemleriniz hakkında bilgi almak istiyorum.'
 
   return (
     <a

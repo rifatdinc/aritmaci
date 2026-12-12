@@ -1,7 +1,7 @@
 'use client'
 
 import { Brand } from '@/components/Brand'
-import { BookingWhatsappLink } from '@/components/BookingWhatsappLink'
+import { WhatsappInfoLink } from '@/components/WhatsappInfoLink'
 import { Button } from '@/components/ui/button'
 import {
   Sheet,
@@ -58,10 +58,10 @@ export function SiteHeader({ settings }: { settings: SiteSettingsDoc }) {
         <Navigation pathname={pathname} />
         <div className="header-actions">
           <Button className="px-3.5" asChild>
-            <BookingWhatsappLink whatsappNumber={settings.whatsappNumber}>
+            <WhatsappInfoLink whatsappNumber={settings.whatsappNumber}>
               <HugeiconsIcon icon={WhatsappIcon} aria-hidden="true" />
-              Randevu al
-            </BookingWhatsappLink>
+              Bilgi al
+            </WhatsappInfoLink>
           </Button>
           <div className="mobile-menu">
             <Sheet>

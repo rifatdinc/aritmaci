@@ -1,4 +1,4 @@
-import { BookingWhatsappLink } from '@/components/BookingWhatsappLink'
+import { WhatsappInfoLink } from '@/components/WhatsappInfoLink'
 import { ReferenceGrid } from '@/components/ReferenceGrid'
 import { ExperienceSection } from '@/components/ExperienceSection'
 import { Button } from '@/components/ui/button'
@@ -58,9 +58,10 @@ export default async function ReferencesPage() {
             <p>Şebeke suyunuzu yerinde ölçüp ihtiyacınıza uygun kapasiteyi önerelim.</p>
           </div>
           <Button asChild>
-            <BookingWhatsappLink whatsappNumber={settings.whatsappNumber} service="kesif">
-              Ücretsiz keşif <HugeiconsIcon icon={WhatsappIcon} size={18} aria-hidden="true" />
-            </BookingWhatsappLink>
+            <WhatsappInfoLink whatsappNumber={settings.whatsappNumber} service="kesif">
+              Keşif hakkında bilgi al{' '}
+              <HugeiconsIcon icon={WhatsappIcon} size={18} aria-hidden="true" />
+            </WhatsappInfoLink>
           </Button>
         </div>
       </section>

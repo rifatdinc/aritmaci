@@ -14,14 +14,20 @@ test('opens the Aritman homepage and reaches the product catalog', async ({ page
   await expect(page.getByRole('heading', { level: 1, name: 'Su arıtma cihazları' })).toBeVisible()
 })
 
-test('opens the WhatsApp appointment handoff and keeps the web form accessible', async ({
+test('uses information requests on WhatsApp and keeps the booking form accessible', async ({
   page,
 }) => {
   await page.goto('/')
   for (const [name, message] of [
-    [/^Randevu al \(WhatsApp/, 'Merhaba, randevu almak istiyorum.'],
-    [/^Ücretsiz keşif randevusu \(WhatsApp/, 'Merhaba, ücretsiz keşif randevusu almak istiyorum.'],
-    [/^Bakım randevusu al \(WhatsApp/, 'Merhaba, filtre bakımı için randevu almak istiyorum.'],
+    [/^Bilgi al \(WhatsApp/, 'Merhaba, su arıtma sistemleriniz hakkında bilgi almak istiyorum.'],
+    [
+      /^Su arıtma hakkında bilgi al \(WhatsApp/,
+      'Merhaba, su arıtma sistemleriniz hakkında bilgi almak istiyorum.',
+    ],
+    [
+      /^Bakım hakkında bilgi al \(WhatsApp/,
+      'Merhaba, filtre bakımı hakkında bilgi almak istiyorum.',
+    ],
   ] as const) {
     const link = page.getByRole('link', { name })
     await expect(link).toHaveAttribute(

@@ -1,7 +1,7 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
-import { BookingWhatsappLink } from '@/components/BookingWhatsappLink'
+import { WhatsappInfoLink } from '@/components/WhatsappInfoLink'
 import { Input } from '@/components/ui/input'
 import { Field, FieldLabel, FieldLegend, FieldSet } from '@/components/ui/field'
 import { Card } from '@/components/ui/card'
@@ -106,9 +106,9 @@ export function FilterCalculator({ whatsappNumber }: { whatsappNumber: string })
           )}
         </div>
         <Button asChild>
-          <BookingWhatsappLink whatsappNumber={whatsappNumber} service="bakim">
-            <HugeiconsIcon icon={WhatsappIcon} aria-hidden="true" /> Bakım randevusu al
-          </BookingWhatsappLink>
+          <WhatsappInfoLink whatsappNumber={whatsappNumber} service="bakim">
+            <HugeiconsIcon icon={WhatsappIcon} aria-hidden="true" /> Bakım hakkında bilgi al
+          </WhatsappInfoLink>
         </Button>
       </div>
     </Card>

@@ -1,5 +1,5 @@
 import { AnalyticsConsent, type AnalyticsConfig } from '@/components/AnalyticsConsent'
-import { BookingWhatsappLink } from '@/components/BookingWhatsappLink'
+import { WhatsappInfoLink } from '@/components/WhatsappInfoLink'
 import { Brand } from '@/components/Brand'
 import { buildWhatsappUrl, type SiteSettingsDoc } from '@/lib/types'
 import Link from 'next/link'
@@ -54,9 +54,9 @@ export function SiteFooter({
             <h2>Yardım</h2>
             <ul>
               <li>
-                <BookingWhatsappLink whatsappNumber={settings.whatsappNumber}>
-                  WhatsApp’tan randevu al
-                </BookingWhatsappLink>
+                <WhatsappInfoLink whatsappNumber={settings.whatsappNumber}>
+                  Bilgi almak istiyorum
+                </WhatsappInfoLink>
               </li>
               {tools.map(([label, href]) => (
                 <li key={href}>
